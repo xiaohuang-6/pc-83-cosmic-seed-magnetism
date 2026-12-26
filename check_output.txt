@@ -1,0 +1,6 @@
+PC-83 VERIFICATION PASSED
+TAMPER_TESTS_REJECTED=16/16
+MANIFEST_FILES_VERIFIED=22
+PYC_COUNT=0
+LEAK_HITS=0
+SUMMARY_JSON={"claim_type": "partial_result", "finding_count": 7, "leak_hits": 0, "manifest_files_verified": 22, "pc83_listed_count": 6, "problem": "PC-000083", "pyc_count": 0, "source_count": 21, "t1_c_batch": "1.82300602589455", "t2_bbn_0p2_uG": "0.690348", "t2_hosking_drop_lcdm": "0.193475", "t3_bns_bias": "815/323", "t3_chi2_95": "2.70554345", "t4_osano_B0_ratio": "1.917720", "t5_D_crit": "7.75156917", "t5_cho_ratio": "9.922747", "tamper_tests_rejected": "16/16"}

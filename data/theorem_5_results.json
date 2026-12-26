@@ -1,0 +1,45 @@
+{
+  "alpha_omega_local_dynamo": {
+    "Bseed_min_20efold_3uG_G": "6.18346086732e-15",
+    "Bseed_min_40efold_3uG_G": "1.27450627659e-23",
+    "Bseed_min_55efold_3uG_G": "3.89874427502e-30",
+    "D_crit_arb80": "7.75156917007496",
+    "D_crit_exact": "pi**3/4",
+    "mw_Bseed_min_at_D20_G": "7.31246405097e-15",
+    "mw_N_efold_10Gyr_at_D20": "19.8322978292",
+    "mw_gamma_times_taudiff_at_D20": "1.49592619733",
+    "mw_tau_diff_Gyr": "0.754287884449",
+    "subramanian_2019_D_crit_approx": "6"
+  },
+  "catastrophic_helicity_quenching": {
+    "closed_box_bound_exact": "k_m/(R_m*k_bar)",
+    "mw_closed_box_ceiling_Rm1e18_G": "9.48683298051e-15",
+    "open_box_bound_exact": "divF_H/(2*B_eq2*eta_t*k_bar) + k_m/(R_m*k_bar)"
+  },
+  "flux_freezing_collapse_arb80": {
+    "B_cl1000_from_10pG_G": "1.00000000000e-9",
+    "B_cl200_from_5pG_G": "1.70997594668e-10",
+    "B_gal_from_10pG_G": "1.00000000000e-7",
+    "B_gal_from_1e21G_G": "1.00000000000e-17",
+    "B_gal_from_5pG_G": "5.00000000000e-8",
+    "cl_iso_amp_1000": "100.000000000",
+    "cl_iso_amp_200": "34.1995189335",
+    "disk_1D_parallel_exponent": "1",
+    "gal_iso_amp_1e6": "10000.0000000",
+    "isotropic_exponent": "2/3"
+  },
+  "ssd_critical_seed_and_cho_2014_audit": {
+    "carla_Re_min_from_10pG_cd1_Lv0p5Gyr": "8.02772939365",
+    "carla_Re_min_from_1e21G_cd1_Lv0p5Gyr": "80.8195503275",
+    "carla_j1510_z1p72_efolds_from_10pG": "10.5966347331",
+    "carla_j1510_z1p72_efolds_from_1e21G": "33.6224856630",
+    "cho_Bcrit_at_Re100_13p8Gyr_uG": "1.08063927771e-29",
+    "cho_eq_Bcrit_at_10Gyr_uG": "0.0673794699909",
+    "cho_eq_Bcrit_at_13p8Gyr_uG": "0.0100778542905",
+    "cho_paper_Bcrit_uG": "0.1",
+    "cho_ratio_paper_over_exact_13p8Gyr": "9.92274715605",
+    "memory_erasure_dBsat_dB0": "0",
+    "tH_required_for_0p1uG_Gyr": "9.21034037198"
+  },
+  "theorem": "T5_galactic_cluster_amplification_dynamo_quenching"
+}

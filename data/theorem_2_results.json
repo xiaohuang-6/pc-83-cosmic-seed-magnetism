@@ -1,0 +1,182 @@
+{
+  "bbn_upper_bounds_arb80": {
+    "B0_max_dNeff_0p2_uG": "0.690348486223575",
+    "B0_max_dNeff_0p5_uG": "1.09153679785793",
+    "B0_max_rhoB_over_rhog_0p1_uG": "0.521854403576423",
+    "B_gamma_0_uG": "3.23920038284161",
+    "gS_ratio_exact": "11/4",
+    "u_gamma_0_erg_cm3": "4.17480091992986e-13"
+  },
+  "decay_families": {
+    "helical_ideal": {
+      "B_vs_lambda_slope": "-1/2",
+      "alpha_B": "1/3",
+      "alpha_EM": "2/3",
+      "alpha_lambda": "2/3",
+      "gamma": "0",
+      "p": "2",
+      "preserves_B_sqrt_lambda": true,
+      "q": "1"
+    },
+    "helical_sweet_parker_reconn": {
+      "B_vs_lambda_slope": "-1/2",
+      "alpha_B": "2/7",
+      "alpha_EM": "4/7",
+      "alpha_lambda": "4/7",
+      "gamma": "1/2",
+      "p": "2",
+      "preserves_B_sqrt_lambda": true,
+      "q": "1"
+    },
+    "hosking_fast_reconn": {
+      "B_vs_lambda_slope": "-5/4",
+      "alpha_B": "5/9",
+      "alpha_EM": "10/9",
+      "alpha_lambda": "4/9",
+      "gamma": "0",
+      "p": "4",
+      "preserves_B_sqrt_lambda": false,
+      "q": "5"
+    },
+    "hosking_ideal_mhd": {
+      "B_vs_lambda_slope": "-5/4",
+      "alpha_B": "5/9",
+      "alpha_EM": "10/9",
+      "alpha_lambda": "4/9",
+      "gamma": "0",
+      "p": "4",
+      "preserves_B_sqrt_lambda": false,
+      "q": "5"
+    },
+    "hosking_sweet_parker_reconn": {
+      "B_vs_lambda_slope": "-5/4",
+      "alpha_B": "10/17",
+      "alpha_EM": "20/17",
+      "alpha_lambda": "8/17",
+      "gamma": "1/2",
+      "p": "4",
+      "preserves_B_sqrt_lambda": false,
+      "q": "5"
+    },
+    "loitsyansky_batchelor_ideal": {
+      "B_vs_lambda_slope": "-5/2",
+      "alpha_B": "5/7",
+      "alpha_EM": "10/7",
+      "alpha_lambda": "2/7",
+      "gamma": "0",
+      "p": "2",
+      "preserves_B_sqrt_lambda": false,
+      "q": "5"
+    },
+    "saffman_ideal": {
+      "B_vs_lambda_slope": "-3/2",
+      "alpha_B": "3/5",
+      "alpha_EM": "6/5",
+      "alpha_lambda": "2/5",
+      "gamma": "0",
+      "p": "2",
+      "preserves_B_sqrt_lambda": false,
+      "q": "3"
+    }
+  },
+  "hall_mhd_hosking": {
+    "alpha_B": "5/13",
+    "alpha_EM": "10/13",
+    "alpha_lambda": "4/13"
+  },
+  "js_1804_06115_plasma_speeds_z1090": {
+    "cA_kms_at_0p03nG_computed": "4.328774079",
+    "cA_kms_paper": "4.34",
+    "cs_kms_computed": "6.330016066",
+    "cs_kms_paper": "6.33"
+  },
+  "lcdm_damping_z10_to_z0": {
+    "Omega_m": "0.3066",
+    "dt_tilde_10_to_0_eds": "2.3978952727984",
+    "dt_tilde_10_to_0_lcdm": "2.1724401933768",
+    "dt_tilde_rec_to_10_lcdm": "4.5966717006877",
+    "families": {
+      "helical_ideal": {
+        "B0_over_B10_eds": "0.869421962674",
+        "B0_over_B10_lcdm": "0.878963008478",
+        "frac_drop_eds": "0.1305780373",
+        "frac_drop_lcdm": "0.1210369915"
+      },
+      "hosking_ideal_mhd": {
+        "B0_over_B10_eds": "0.791986316244",
+        "B0_over_B10_lcdm": "0.806524683344",
+        "frac_drop_eds": "0.2080136838",
+        "frac_drop_lcdm": "0.1934753167"
+      },
+      "loitsyansky_batchelor_ideal": {
+        "B0_over_B10_eds": "0.740934592988",
+        "B0_over_B10_lcdm": "0.758467534075",
+        "frac_drop_eds": "0.2590654070",
+        "frac_drop_lcdm": "0.2415324659"
+      },
+      "saffman_ideal": {
+        "B0_over_B10_eds": "0.777347296084",
+        "B0_over_B10_lcdm": "0.792769761187",
+        "frac_drop_eds": "0.2226527039",
+        "frac_drop_lcdm": "0.2072302388"
+      }
+    },
+    "jpa_2503_09599_claimed_drop": "0.17",
+    "time_ratio_eds": "1.5216269079178",
+    "time_ratio_lcdm": "1.4726115621987",
+    "z_rec": 1090
+  },
+  "photon_drag_crossover": {
+    "MD_exponent_BL": "4/5",
+    "RD_exponent_BL": "2/3",
+    "batchelor_L_half_factor_MD": "6.9644045063690",
+    "batchelor_L_half_factor_RD": "5.0396841995795",
+    "jaah_2312_11448_table1_checks": [
+      {
+        "BL_ratio": "3.4273850",
+        "eff_exponent_obs": "0.32916537",
+        "pair": "2->3",
+        "z_prev_to_cur": "1000->1500",
+        "z_ratio_obs": "1.5000000",
+        "z_ratio_pred_MD": "2.6789852",
+        "z_ratio_pred_RD": "2.2732224"
+      },
+      {
+        "BL_ratio": "3.9163979",
+        "eff_exponent_obs": "0.57755152",
+        "pair": "3->4",
+        "z_prev_to_cur": "1500->3300",
+        "z_ratio_obs": "2.2000000",
+        "z_ratio_pred_MD": "2.9806395",
+        "z_ratio_pred_RD": "2.4846080"
+      },
+      {
+        "BL_ratio": "3.6704825",
+        "eff_exponent_obs": "0.66644286",
+        "pair": "4->5",
+        "z_prev_to_cur": "3300->7850",
+        "z_ratio_obs": "2.3787879",
+        "z_ratio_pred_MD": "2.8299485",
+        "z_ratio_pred_RD": "2.3794803"
+      },
+      {
+        "BL_ratio": "3.8301466",
+        "eff_exponent_obs": "0.64636831",
+        "pair": "5->6",
+        "z_prev_to_cur": "7850->18700",
+        "z_ratio_obs": "2.3821656",
+        "z_ratio_pred_MD": "2.9280084",
+        "z_ratio_pred_RD": "2.4479935"
+      }
+    ],
+    "scale_inv_L_half_factor_MD": "1.7411011265922",
+    "scale_inv_L_half_factor_RD": "1.5874010519682"
+  },
+  "theorem": "T2_mhd_decay_reconnection_lcdm_damping_drag_bbn",
+  "universal_exponents_formula": {
+    "B_vs_lambda_slope": "-q/p",
+    "alpha_B": "q/(p*(gamma + 1) - q*(gamma - 1))",
+    "alpha_EM": "2*q/(p*(gamma + 1) - q*(gamma - 1))",
+    "alpha_lambda": "p/(p*(gamma + 1) - q*(gamma - 1))"
+  }
+}

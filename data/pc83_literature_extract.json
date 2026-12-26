@@ -1,0 +1,467 @@
+{
+  "pc83_listed_count": 6,
+  "problem": "PC-000083",
+  "source_count": 21,
+  "sources": [
+    {
+      "authors": "L. M. Widrow",
+      "evidence": [
+        [
+          4043,
+          "\\subsubsection{Biermann Battery Effect}"
+        ]
+      ],
+      "file": "src_astro-ph_0207240/bfields.tex",
+      "id": "astro-ph/0207240",
+      "pc83_listed": true,
+      "venue": "Rev. Mod. Phys. 74, 775",
+      "year": 2002
+    },
+    {
+      "authors": "K. Jedamzik, L. Pogosian, T. Abel",
+      "claimed_damping_z10_to_z0_pct": 17,
+      "doi": "10.1038/s41550-025-02737-x",
+      "evidence": [
+        [
+          357,
+          "& $2.42 \\times 10^{-1}$ nG & $16.84$ nG \\\\"
+        ],
+        [
+          272,
+          "$\\chi^2_{\\rm Planck}$ & $10973.9$ & $10971.6$ & $10977.6$\\\\"
+        ],
+        [
+          371,
+          "$4.45 \\times 10^{-3}$ nG & $5.45 \\times 10^{-2}$ nG & $1.68 \\times 10^{-10}$ nG \\\\"
+        ]
+      ],
+      "file": "src_2503.09599/paper_v2.tex",
+      "id": "2503.09599",
+      "pc83_listed": true,
+      "tab_brec": [
+        {
+          "B_1Mpc_nG": 1.68e-10,
+          "b_pmf_nG": 0.00445,
+          "b_rec_nG": 0.0545
+        },
+        {
+          "B_1Mpc_nG": 1.9e-09,
+          "b_pmf_nG": 0.00925,
+          "b_rec_nG": 0.104
+        },
+        {
+          "B_1Mpc_nG": 2.15e-08,
+          "b_pmf_nG": 0.0193,
+          "b_rec_nG": 0.189
+        },
+        {
+          "B_1Mpc_nG": 2.44e-07,
+          "b_pmf_nG": 0.0366,
+          "b_rec_nG": 0.365
+        }
+      ],
+      "tab_params_chi2": {
+        "blcdm_pl_desi": {
+          "desi": 14.0728,
+          "planck": 10971.6,
+          "reported_sum": 10985.7
+        },
+        "blcdm_pl_desi_pp_mb": {
+          "desi": 12.91,
+          "planck": 10977.6,
+          "reported_sum": 10990.5
+        },
+        "lcdm_pl_desi": {
+          "desi": 16.55,
+          "planck": 10973.9,
+          "reported_sum": 10990.4
+        }
+      },
+      "tab_scales_runA_bini_nG": [
+        0.0302,
+        0.0604,
+        0.121,
+        0.242
+      ],
+      "tab_scales_runB_bini_nG": [
+        1.98,
+        3.96,
+        7.92,
+        16.84
+      ],
+      "venue": "Nature Astronomy (2025)",
+      "year": 2025
+    },
+    {
+      "authors": "J. Cho",
+      "evidence": [
+        [
+          242,
+          "B_{0, crit} \\sim B_{eq} \\exp( -t_{H}v/2L ),"
+        ],
+        [
+          248,
+          "B_{0, crit} \\sim 0.1 \\mu G."
+        ]
+      ],
+      "file": "src_1410.1893/ms.tex",
+      "id": "1410.1893",
+      "pc83_listed": true,
+      "reported_B0_crit_uG": 0.1,
+      "reported_primordial_lower_G": 1e-11,
+      "venue": "ApJ 797, 133",
+      "year": 2014
+    },
+    {
+      "B_lower_uG": 0.4,
+      "authors": "A. Pagliotta et al.",
+      "evidence": [
+        [
+          55,
+          "{The two lobes of the AGN show different polarisation properties. The western lobe exhibits a uniform RM (average $-115 \\pm 32 \\ \\rm rad \\ m^{-2}$) with low RM dispersion ($36 \\pm 11 \\ \\rm rad \\ m^{-2}$), indicating a partially ordered magnetic field, while the eastern lobe is depolarised. The polarisation asymmetry can be attributed to the presence of a turbulent, magnetised medium. However, simulations indicate that an isotropic, random turbulent magnetic field cannot reproduce the RM distribution observed in the western lobe, where the magnetic field is likely to be locally ordered, possibly due to compression induced by the lobe itself. The QU fitting further suggests an internal Faraday component, interpreted as magnetised relativistic plasma from the lobe mixed with the surrounding gas, indicating a possible magnetisation of the ambient medium by the AGN. Using the difference in polarisation between lobes, we constrain the average physical magnetic field strength in the proto-ICM to a lower limit of $0.4 \\ \\mu$G, in agreement with the only other estimate in a proto-cluster, which is an upper limit of 1 $\\mu$G.}"
+        ]
+      ],
+      "file": "src_2606.12522/main.tex",
+      "id": "2606.12522",
+      "inspire_file": "9830623c7709cef6a73b9d98fcf5a008",
+      "pc83_listed": true,
+      "venue": "A&A 712, A93 (2026)",
+      "year": 2026,
+      "z_protocluster": 1.72
+    },
+    {
+      "authors": "K. Subramanian",
+      "doi": "10.3390/galaxies7020047",
+      "evidence": [
+        [
+          1305,
+          "$D = \\vert \\alpha_0 S h^3/\\eta_t^{2} \\vert > D_{crit} \\sim 6$"
+        ]
+      ],
+      "file": "src_1903.03744/seedgalr.tex",
+      "id": "1903.03744",
+      "inspire_file": "a0a154a206dc44ce363daddac28c83a0",
+      "pc83_listed": true,
+      "venue": "Galaxies 7(2), 47 (2019)",
+      "year": 2019
+    },
+    {
+      "authors": "H. J. Hortua, L. Castaneda",
+      "evidence": [
+        [
+          44,
+          "the fields must be not less than  the Hubble horizon (\\cite[ Kahniashvili et al. 2007]{tina})."
+        ],
+        [
+          58,
+          "\\rho_B(k)=\\frac{1}{8\\pi}\\int \\frac{d^3k^\\prime}{(2\\pi)^3}B_l(k)B^l(|\\textbf{k}-\\textbf{k}^\\prime|),"
+        ],
+        [
+          135,
+          "\\textit{Phys. Rev. D}, 78, 0233510"
+        ]
+      ],
+      "file": "src_1408.5623/Hortua.tex",
+      "id": "1408.5623",
+      "pc83_listed": true,
+      "venue": "IAU Symp. 306 Proc.",
+      "year": 2014
+    },
+    {
+      "authors": "K. Subramanian",
+      "evidence": [
+        [
+          5968,
+          "-{c k_{\\rm B} \\over e} {\\nab n_e\\over n_e}\\times\\nab T."
+        ]
+      ],
+      "file": "src_1504.02311/earlyr.tex",
+      "id": "1504.02311",
+      "pc83_listed": false,
+      "venue": "Rep. Prog. Phys. 79, 076901",
+      "year": 2016
+    },
+    {
+      "authors": "R. Durrer, A. Neronov",
+      "evidence": [
+        [
+          501,
+          "\\frac{\\displaystyle D_{\\rm IC}}{\\displaystyle R_L}\\simeq 0.2^\\circ\\left(\\frac{\\displaystyle E_e}{\\displaystyle 1\\mbox{ TeV}}\\right)^{-2}\\left(\\frac{\\displaystyle B}{\\displaystyle 10^{-17}\\mbox{ G}}\\right), & D_{\\rm IC}\\gg \\lambda_B\\\\"
+        ],
+        [
+          503,
+          "\\frac{\\sqrt{\\displaystyle D_{\\rm IC}\\lambda_B}}{\\displaystyle R_L}\\simeq 0.2^\\circ\\left(\\frac{\\displaystyle E_e}{\\displaystyle 1\\mbox{ TeV}}\\right)^{-1}\\left(\\frac{\\displaystyle B}{\\displaystyle 10^{-17}\\mbox{ G}}\\right)\\left(\\frac{\\displaystyle \\lambda_B}{\\displaystyle 0.3\\mbox{ Mpc}}\\right)^{1/2}, & D_{\\rm IC}\\ll \\lambda_B \\,.\\\\"
+        ]
+      ],
+      "file": "src_1303.7121/section5.tex",
+      "id": "1303.7121",
+      "pc83_listed": false,
+      "venue": "A&ARv 21, 62",
+      "year": 2013
+    },
+    {
+      "authors": "T. Vachaspati",
+      "evidence": [
+        [
+          91,
+          "while blazar observations indicate a lower bound $\\sim 10^{-16}$ Gauss."
+        ]
+      ],
+      "file": "src_2010.10525/review.tex",
+      "id": "2010.10525",
+      "pc83_listed": false,
+      "venue": "Rep. Prog. Phys. 84, 074901",
+      "year": 2021
+    },
+    {
+      "authors": "A. Neronov, I. Vovk",
+      "evidence": [
+        [
+          51,
+          "Magnetic fields in galaxies are produced via the amplification of seed magnetic fields of unknown nature. The seed fields, which might  exist in their initial form in the intergalactic medium, were never detected. We report a lower bound $B\\ge 3\\times 10^{-16}$~gauss on the strength of intergalactic magnetic fields, which stems from the nonobservation of GeV gamma-ray emission from electromagnetic cascade initiated by tera-electron volt gamma-ray in intergalactic medium. The bound improves as $\\lambda_B^{-1/2}$  if magnetic field correlation length, $\\lambda_B$, is much smaller than a megaparsec. This lower bound constrains models for the origin of cosmic magnetic fields."
+        ]
+      ],
+      "file": "src_1006.3504/Paper.tex",
+      "id": "1006.3504",
+      "pc83_listed": false,
+      "venue": "Science 328, 73",
+      "year": 2010
+    },
+    {
+      "authors": "S. Archambault et al. (VERITAS)",
+      "evidence": [
+        [
+          372,
+          "1.660 & 10 & Gilmore2012 (fid) & 5.5$\\times10^{-15}$--7.4$\\times10^{-14}$  \\\\"
+        ]
+      ],
+      "file": "src_1701.00372/IGMF_halo.tex",
+      "id": "1701.00372",
+      "pc83_listed": false,
+      "venue": "ApJ 835, 288",
+      "year": 2017
+    },
+    {
+      "authors": "K. Jedamzik, A. Saveliev",
+      "evidence": [
+        [
+          32,
+          "Primordial magnetic fields (PMFs), being present before the epoch of cosmic recombination, induce small-scale baryonic density fluctuations. These inhomogeneities lead to an inhomogeneous recombination process that alters the peaks and heights of the large-scale anisotropies of the cosmic microwave backround (CMB) radiation. Utilizing numerical compressible MHD calculations and a Monte Carlo Markov chain analysis, which compares calculated CMB anisotropies with those observed by the \\textit{WMAP} and \\textit{Planck} satellites, we derive limits on the magnitude of putative PMFs. We find that the {\\it total} remaining present day field, integrated over all scales, cannot exceed 47 pG for scale-invariant PMFs and 8.9 pG for PMFs with a violet Batchelor spectrum at 95\\% confidence level. These limits are more than one order of magnitude more stringent than any prior stated limits on PMFs from the CMB which have not accounted for this effect."
+        ]
+      ],
+      "file": "src_1804.06115/CMBMagLimit.tex",
+      "id": "1804.06115",
+      "limits_pG_95CL": {
+        "batchelor": 8.9,
+        "scale_invariant": 47
+      },
+      "pc83_listed": false,
+      "venue": "PRL 123, 021301",
+      "year": 2019
+    },
+    {
+      "authors": "D. N. Hosking, A. A. Schekochihin",
+      "evidence": [
+        [
+          247,
+          "I_H \\sim \\Bt^4 \\lambda_B^5 \\sim \\const.\\label{b4l5}"
+        ]
+      ],
+      "file": "src_2203.03573/main.tex",
+      "id": "2203.03573",
+      "pc83_listed": false,
+      "venue": "Nat. Commun. 14, 7523",
+      "year": 2023
+    },
+    {
+      "B_lower_G": 1.8e-17,
+      "authors": "V. A. Acciari et al. (MAGIC + Fermi-LAT)",
+      "evidence": [
+        [
+          61,
+          "We find that the source flux in the energy range above 200~GeV experiences  variations around its average on the 14~years time span of observations. No evidence for the flux variability is found in $\\mathrm{1-100}$~GeV energy range accessible to \\lat. Non-detection of variability due to delayed emission from electromagnetic cascade developing in the intergalactic medium imposes a lower bound of $\\mathrm{B>1.8\\times 10^{-17}}$~G for long correlation length IGMF and $\\mathrm{B>10^{-14}}$~G for an IGMF of the cosmological origin. Though weaker than the one previously derived from the analysis of \\lat\\  data, this bound is more robust, being based on a conservative intrinsic source spectrum estimate and accounting for the details of source variability in the TeV energy band. We discuss implications of this bound for cosmological magnetic fields which might explain the baryon asymmetry of the Universe."
+        ]
+      ],
+      "file": "src_2210.03321/main.tex",
+      "id": "2210.03321",
+      "pc83_listed": false,
+      "venue": "A&A 670, A145",
+      "year": 2023
+    },
+    {
+      "B_lower_10yr_G": 7.1e-16,
+      "authors": "F. Aharonian et al. (H.E.S.S. + Fermi-LAT)",
+      "evidence": [
+        [
+          294,
+          "place a lower limit on the IGMF of $B > 7.1\\times10^{-16}\\,$G"
+        ]
+      ],
+      "file": "src_2306.05132/main.tex",
+      "id": "2306.05132",
+      "pc83_listed": false,
+      "venue": "ApJL 950, L16",
+      "year": 2023
+    },
+    {
+      "authors": "K. Jedamzik, T. Abel, Y. Ali-Haimoud",
+      "evidence": [
+        [
+          1520,
+          "$z_{diss}$ a factor $2^{7/3}\\approx 5$ larger. For scale-invariant fields the"
+        ]
+      ],
+      "file": "src_2312.11448/paperv4.tex",
+      "id": "2312.11448",
+      "pc83_listed": false,
+      "venue": "arXiv:2312.11448",
+      "year": 2023
+    },
+    {
+      "authors": "N. Lee, Y. Ali-Haimoud",
+      "evidence": [
+        [
+          73,
+          "A related endeavor was recently undertaken by Flitter et al.~\\cite{Flitter:2023xql} (hereafter F+23), whose work inspired ours. Specifically, F+23 computed the magnetic field sourced by small-scale compensated isocurvature perturbations (CIPs), in which initial baryon and CDM perturbations compensate each other to produce an exactly vanishing total matter fluctuation. In this work, we significantly expand on F+23's calculation in multiple aspects. First and foremost, we consider a variety of isocurvature initial conditions in addition to CIPs, as well as amplified small-scale adiabatic initial conditions. Second, we numerically evolve linear electron density and temperature fluctuations, rather than using simple analytic approximations which can be inaccurate by up to one order of magnitude. Last but not least, we incorporate exactly the effect of large-scale relative motions between baryons and CDM, which significantly affect the growth of small-scale perturbations, be they originated from adiabatic or isocurvature initial conditions. Along the way, we also make some significant improvements to NN13's original work. We update their prediction for the magnetic field sourced by standard adiabatic initial conditions, which we find can reach root-mean-square (rms) of $\\sim4\\text{--}5\\times10^{-15}$nG at $20\\lesssim z \\lesssim100$, peaking at $z\\sim60$, assuming small-scale initial conditions consistent with the Planck 2018 best-fit cosmology \\cite{Planck2018}."
+        ]
+      ],
+      "file": "src_2404.03655/main.tex",
+      "id": "2404.03655",
+      "pc83_listed": false,
+      "venue": "PRD 110, 023502 / arXiv:2404.03655",
+      "year": 2024
+    },
+    {
+      "authors": "M. Blunier, A. Neronov, D. Semikoz",
+      "combined_Bmin_G": 1.3e-17,
+      "evidence": [
+        [
+          108,
+          "T_d=2\\times 10^2(1+z)^{-5}\\left[\\frac{E_\\gamma}{100\\mbox{ GeV}}\\right]^{-5/2}"
+        ],
+        [
+          259,
+          "S=\\frac{0.95^2S_{68}-0.68^2S_{95}}{0.95^2-0.68^2}"
+        ],
+        [
+          178,
+          "B_{min,0502}>2.1\\times 10^{-17}\\mbox{ G}"
+        ]
+      ],
+      "file": "src_2506.22285/aa58891-26.tex",
+      "id": "2506.22285",
+      "pc83_listed": false,
+      "tab_sources_constraining": [
+        {
+          "Bmin_1e17G": 0.5,
+          "chi2_0": 50.1,
+          "chi2_inf": 13.9,
+          "dof": 16,
+          "name": "1ES 0229+200"
+        },
+        {
+          "Bmin_1e17G": 0.07,
+          "chi2_0": 37.1,
+          "chi2_inf": 29.1,
+          "dof": 16,
+          "name": "1ES 0347-121"
+        },
+        {
+          "Bmin_1e17G": 2.1,
+          "chi2_0": 85.3,
+          "chi2_inf": 17.7,
+          "dof": 14,
+          "name": "1ES 0502+675"
+        },
+        {
+          "Bmin_1e17G": 0.6,
+          "chi2_0": 44.2,
+          "chi2_inf": 10.3,
+          "dof": 15,
+          "name": "1ES 1101-232"
+        },
+        {
+          "Bmin_1e17G": 0.13,
+          "chi2_0": 26.9,
+          "chi2_inf": 22.1,
+          "dof": 17,
+          "name": "H 1426+428"
+        },
+        {
+          "Bmin_1e17G": 0.02,
+          "chi2_0": 20.0,
+          "chi2_inf": 17.2,
+          "dof": 12,
+          "name": "1ES 1727+502"
+        },
+        {
+          "Bmin_1e17G": 0.12,
+          "chi2_0": 26.1,
+          "chi2_inf": 20.4,
+          "dof": 16,
+          "name": "H 2356-309"
+        }
+      ],
+      "venue": "A&A (2026) / arXiv:2506.22285",
+      "year": 2026
+    },
+    {
+      "authors": "S. Dey, S. Rossoni, G. Sigl",
+      "evidence": [
+        [
+          103,
+          "\\title{\\textcolor{black}{The impact of plasma instability cooling on intergalactic magnetic field constraints in GeV cascades for optimized instability cooling parameters}}%The impact of plasma instability cooling on intergalactic magnetic field constraints in GeV cascades from distant blazars}}%The impact of plasma instability cooling on intergalactic magnetic field constraints in GeV cascades for optimized instability cooling parameters}}%A parametric study of plasma instability cooling and its impact on intergalactic magnetic field constraints in GeV cascades}"
+        ]
+      ],
+      "file": "src_2604.08375/main.tex",
+      "id": "2604.08375",
+      "pc83_listed": false,
+      "venue": "Astropart. Phys. / arXiv:2604.08375",
+      "year": 2026
+    },
+    {
+      "authors": "B. Osano",
+      "evidence": [
+        [
+          1491,
+          "\\label{eq:Cjk}"
+        ],
+        [
+          1782,
+          "\\approx 8.3\\times10^{-24}\\,\\text{G}\\approx10^{-22.8}\\,\\text{G},"
+        ],
+        [
+          1814,
+          "At $L=1$\\,Mpc: $B_{\\rm Tak}\\approx1.5\\times10^{-25}$~G;"
+        ],
+        [
+          1817,
+          "At $L=10$\\,Mpc: Harrison at the Planck limit ($3.8\\times10^{-24}$~G)"
+        ],
+        [
+          1818,
+          "exceeds the scattering total ($7.1\\times10^{-24}$~G) by a comparable"
+        ]
+      ],
+      "file": "src_2606.16680/magnetogenesis_final.tex",
+      "id": "2606.16680",
+      "pc83_listed": false,
+      "venue": "arXiv:2606.16680",
+      "year": 2026
+    },
+    {
+      "authors": "R. Banerjee, K. Jedamzik",
+      "evidence": [
+        [
+          1485,
+          "constant, permitting only logarithmic growth of $L_c$. This, however,"
+        ]
+      ],
+      "file": "src_astro-ph_0410032/PAPER_v3.tex",
+      "id": "astro-ph/0410032",
+      "pc83_listed": false,
+      "venue": "PRD 70, 123003",
+      "year": 2004
+    }
+  ]
+}

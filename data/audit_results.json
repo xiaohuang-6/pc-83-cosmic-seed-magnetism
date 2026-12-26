@@ -1,0 +1,119 @@
+{
+  "audit": "PC83_primary_source_verbatim_audit",
+  "bns_2506_22285_7source_dchi2_checks": [
+    {
+      "Bmin_1e17G": 0.5,
+      "dchi2": "36.200000",
+      "name": "1ES 0229+200"
+    },
+    {
+      "Bmin_1e17G": 0.07,
+      "dchi2": "8.0000000",
+      "name": "1ES 0347-121"
+    },
+    {
+      "Bmin_1e17G": 2.1,
+      "dchi2": "67.600000",
+      "name": "1ES 0502+675"
+    },
+    {
+      "Bmin_1e17G": 0.6,
+      "dchi2": "33.900000",
+      "name": "1ES 1101-232"
+    },
+    {
+      "Bmin_1e17G": 0.13,
+      "dchi2": "4.8000000",
+      "name": "H 1426+428"
+    },
+    {
+      "Bmin_1e17G": 0.02,
+      "dchi2": "2.8000000",
+      "name": "1ES 1727+502"
+    },
+    {
+      "Bmin_1e17G": 0.12,
+      "dchi2": "5.7000000",
+      "name": "H 2356-309"
+    }
+  ],
+  "finding_count": 7,
+  "findings": [
+    {
+      "id": "F1",
+      "location": "Appendix A, line 259 (aperture-photometry estimator)",
+      "paper": "arXiv:2506.22285 (Blunier, Neronov & Semikoz 2026, A&A)",
+      "severity": "major_algebraic",
+      "summary": "Denominator (0.95^2 - 0.68^2) = 0.44010 instead of 0.68*0.95*(0.95-0.68) = 0.17442: exact 815/323 = 2.5232x underestimation of S, plus containment fractions (0.68, 0.95) used as degree radii (Gaussian r_95/r_68 = 1.6215 vs 1.3971)."
+    },
+    {
+      "id": "F2",
+      "location": "Eq. (1) / eq:delay, line 108",
+      "paper": "arXiv:2506.22285 (Blunier, Neronov & Semikoz 2026, A&A)",
+      "severity": "major_scaling",
+      "summary": "States T_d propto (1+z)^(-5) with prefactor 200 yr. Exact l_e-limited IC delay gives 0.1294 yr and (1+z)^(-7) (a 1.727x factor at 1ES 0502+675, z=0.314); distant pair-production geometry T_d=(1+z)(D_gg/2c)delta^2 matches 200 yr at D_gg=101.9 Mpc and yields (1+z)^(-6) for fixed comoving EBL (n_EBL propto (1+z)^3), reaching (1+z)^(-5) only if D_gg propto (1+z)^(-2). Also quotes 142x weaker bound on 1ES 0229+200 than H.E.S.S.+Fermi 2023 (arXiv:2306.05132)."
+    },
+    {
+      "id": "F3",
+      "location": "Eq. (e5:deflection), section5.tex lines 501-503",
+      "paper": "arXiv:1303.7121 (Durrer & Neronov 2013, A&ARv 21, 62)",
+      "severity": "major_formula",
+      "summary": "Both regime inequalities are swapped (D_IC >> lambda_B printed for coherent D_IC/R_L; D_IC << lambda_B printed for random-walk sqrt(D_IC lambda_B)/R_L), and the diffusive energy exponent is printed as E_e^(-1) instead of E_e^(-3/2)."
+    },
+    {
+      "id": "F4",
+      "location": "eq:Cjk (L1491), eq:C2_full (L1503), eq:lambda_def (L1528), eq:B_today (L1782), fig:today (L1814-1818)",
+      "paper": "arXiv:2606.16680 (Osano 2026)",
+      "severity": "critical_multiple",
+      "summary": "Seven verified errors: product-rule sign error in eq:Cjk; overall sign flip in eq:C2_full vs eq:Ohm_final; free/dummy index collision eps^{ilk} C^{(2)}_{j,k}; phase-dropping lambda=1 assumption; 10^-17*1100^-2 = 8.264e-24 G != 10^-22.8 G (1.92x off); Fig. 4 caption 1.5e-25 G vs 1.0-1.4e-23 G body/table (67-93x off); caption claims 3.8e-24 exceeds 7.1e-24."
+    },
+    {
+      "id": "F5",
+      "location": "Table tab:scales (L357), Table tab:brec (L371-374), Table tab:params (L272-274)",
+      "paper": "arXiv:2503.09599 (Jedamzik, Pogosian & Abel 2025, Nature Astronomy)",
+      "severity": "minor_table_anomaly",
+      "summary": "Run B row 4 lists b_ini = 16.84 nG vs exact doubling sequence 1.98, 3.96, 7.92, 15.84 nG (+1.00 nG / +6.31% anomaly requiring author check). Meanwhile tab:params chi2 sums match to rounding (dchi2=-4.777 vs -4.7), tab:brec matches exact Batchelor 2^(7/2)=11.314 scaling, and the claimed ~17% damping (z=10->0) is close to exact LCDM Hosking log-time decay (19.35% drop; EdS 20.80%; helical 12.10%)."
+    },
+    {
+      "id": "F6",
+      "location": "Hortua.tex L44, L58, L62, L135",
+      "paper": "arXiv:1408.5623 (Hortua & Castaneda 2014, IAU Symp. 306)",
+      "severity": "moderate_notation_prose",
+      "summary": "Causal coherence length prose inverted ('not less than' instead of 'not greater than' Hubble horizon); eq:convdensity1 has B_l(k) typo for B_l(k') and scalar norm |k-k'|; eq:convdensity has scalar norm |k-k'|; Finelli (2008) PRD page typo 0233510 -> 023510. eq:powerPMF normalization verified exact."
+    },
+    {
+      "id": "F7",
+      "location": "ms.tex L242-248",
+      "paper": "arXiv:1410.1893 (Cho 2014, ApJ 797, 133)",
+      "severity": "moderate_numerical",
+      "summary": "Evaluating B_{0,crit} = B_eq exp(-t_H v / 2L) at B_eq=10 uG, L/v=1 Gyr, t_H=13.8 Gyr yields 0.010 uG (10 nG), 10x below the stated 0.1 uG (which corresponds to t_H=9.21 Gyr; Cho explicitly notes O(1) prefactors are dropped)."
+    }
+  ],
+  "hess_2306_05132_over_bns_0229_ratio": "142.00000",
+  "jpa_2503_09599_chi2_checks": {
+    "blcdm_pl_desi": {
+      "abs_diff": "0.0272000",
+      "exact_sum": "10985.67280",
+      "reported": "10985.7"
+    },
+    "blcdm_pl_desi_pp_mb": {
+      "abs_diff": "0.0100000",
+      "exact_sum": "10990.51000",
+      "reported": "10990.5"
+    },
+    "lcdm_pl_desi": {
+      "abs_diff": "0.0500000",
+      "exact_sum": "10990.45000",
+      "reported": "10990.4"
+    }
+  },
+  "jpa_2503_09599_dchi2_pl_desi_exact": "-4.777200000",
+  "jpa_2503_09599_runB_row4_excess_nG": "1.0000000",
+  "jpa_2503_09599_runB_row4_expected_nG": "15.84000000",
+  "jpa_2503_09599_runB_row4_rel_excess": "0.063131313",
+  "jpa_2503_09599_runB_row4_reported_nG": "16.84",
+  "jpa_5pG_margin_over_bns_1kpc": "7529.232524",
+  "magic_2210_03321_over_bns_0229_ratio": "3.6000000",
+  "pc83_listed_count": 6,
+  "source_count": 21
+}

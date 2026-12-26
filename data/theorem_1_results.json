@@ -1,0 +1,73 @@
+{
+  "analytic_causal_floor": {
+    "E_M_min_index": 4,
+    "H_M_min_index": 4,
+    "P_B_min_index_nB": 2,
+    "P_H_min_index_nH": 3,
+    "proof_note": "Compact support => analytic C_hat_ij(k); transversality forces P_B=O(k^2), realizability forces linear g_1=0 so P_H=O(k^3)."
+  },
+  "batchelor_8x_ratio_2_pow_21_2_arb80": "1448.15468787004932997292925359",
+  "batchelor_doubling_ratio_2_pow_7_2_arb80": "11.3137084989847603904135097937",
+  "batchelor_gaussian_cutoff_prefactor_exact": "1",
+  "batchelor_sharp_cutoff_prefactor_arb80": "1.823006025894550506322063149216302693089",
+  "batchelor_sharp_cutoff_prefactor_exact": "sqrt(15*sqrt(pi)/8)",
+  "gaussian_normalization_exact": "2*pi**2*lambda**(n + 3)/gamma(n/2 + 3/2)",
+  "helicity_realizability": "|P_H(k)| <= P_B(k) <=> |H_M(k)| <= (2/k) E_M(k)",
+  "hermitian_eigenvalues": [
+    "0",
+    "P_B - P_H",
+    "P_B + P_H"
+  ],
+  "hortua_1408_5623_eq_powerPMF_exact": true,
+  "incomplete_gamma_rel_tail_at_lkD2_eq_10": "0.00124973056303138",
+  "jpa_2503_09599_B1_row4_over_row1": "1452.38095238",
+  "jpa_2503_09599_consecutive_B1Mpc_ratios": [
+    "11.30952381",
+    "11.31578947",
+    "11.34883721"
+  ],
+  "jpa_2503_09599_emp_B1_vs_bpmf_exponent": "3.455368511",
+  "jpa_2503_09599_tab_brec_inversion": [
+    {
+      "B1Mpc_over_brec": "3.08256880734e-9",
+      "B_1Mpc_nG": "1.68e-10",
+      "b_pmf_nG": "4.45e-3",
+      "b_rec_nG": "5.45e-2",
+      "b_rec_over_b_pmf": "12.24719101",
+      "implied_LD_2pi_sharp_kpc": "1.947285986",
+      "implied_LG_2pi_gauss_kpc": "2.475967730",
+      "implied_kD_inv_sharp_kpc": "0.3099201903"
+    },
+    {
+      "B1Mpc_over_brec": "1.82692307692e-8",
+      "B_1Mpc_nG": "1.90e-9",
+      "b_pmf_nG": "9.25e-3",
+      "b_rec_nG": "1.04e-1",
+      "b_rec_over_b_pmf": "11.24324324",
+      "implied_LD_2pi_sharp_kpc": "3.967827027",
+      "implied_LG_2pi_gauss_kpc": "5.045079022",
+      "implied_kD_inv_sharp_kpc": "0.6314992847"
+    },
+    {
+      "B1Mpc_over_brec": "1.13756613757e-7",
+      "B_1Mpc_nG": "2.15e-8",
+      "b_pmf_nG": "1.93e-2",
+      "b_rec_nG": "1.89e-1",
+      "b_rec_over_b_pmf": "9.792746114",
+      "implied_LD_2pi_sharp_kpc": "8.246227061",
+      "implied_LG_2pi_gauss_kpc": "10.48505060",
+      "implied_kD_inv_sharp_kpc": "1.312427799"
+    },
+    {
+      "B1Mpc_over_brec": "6.68493150685e-7",
+      "B_1Mpc_nG": "2.44e-7",
+      "b_pmf_nG": "3.66e-2",
+      "b_rec_nG": "3.65e-1",
+      "b_rec_over_b_pmf": "9.972677596",
+      "implied_LD_2pi_sharp_kpc": "16.74570404",
+      "implied_LG_2pi_gauss_kpc": "21.29210764",
+      "implied_kD_inv_sharp_kpc": "2.665161574"
+    }
+  ],
+  "theorem": "T1_spectral_realizability_causality_smoothing"
+}

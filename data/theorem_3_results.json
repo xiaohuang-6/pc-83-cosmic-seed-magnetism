@@ -1,0 +1,60 @@
+{
+  "bns_2506_22285_aperture_estimator_audit": {
+    "annular_variance_identity_residual": "0",
+    "bias_ratio_S_paper_over_S_true_exact": "323/815",
+    "bias_ratio_arb80": "0.39631901840490797546",
+    "exact_unbiased_formula": "(r_2^2 Y_1 - r_1^2 Y_2) / (r_2^2 p_1 - r_1^2 p_2)",
+    "gaussian_psf_r95_over_r68_arb80": "1.62146230900663",
+    "paper_denominator_exact": "4401/10000",
+    "paper_r95_over_r68": "1.39705882352941",
+    "true_denominator_exact": "8721/50000",
+    "underestimation_factor_arb80": "2.5232198142414860681",
+    "underestimation_factor_exact": "815/323"
+  },
+  "bns_2506_22285_eq_delay_audit": {
+    "Dgg_minus2_condition_exponent": -5,
+    "Td_alt_3p6kT_yr": "0.265288620950980",
+    "Td_exact_half_tIC_delta2_100GeV_z0_1e16G_yr": "0.129373519590714",
+    "exact_redshift_exponent_comoving_B": -7,
+    "fixed_comoving_EBL_Dgg_redshift_exponent": -6,
+    "implied_D_gg_Mpc_for_200yr": "101.873979897162",
+    "l_e_100GeV_z0_Mpc": "0.0658989766700470",
+    "mean_cmb_photon_ratio_pi4_30zeta3": "2.70117803291906",
+    "paper_eq_delay_prefactor_yr": "200",
+    "paper_redshift_exponent": -5,
+    "ratio_z0p314_exponent_diff_1p314_sq": "1.72659600000",
+    "u_cmb_0_eV_cm3": "0.260570578258093"
+  },
+  "chernoff_onesided_95_cl": {
+    "chi2_1_95_onesided_arb80": "2.70554345409541456707303227238",
+    "paper_threshold": "2.71",
+    "z95_arb80": "1.64485362695147271486384890799"
+  },
+  "durrer_neronov_1303_7121_eq_e5_deflection_audit": {
+    "D_IC_1TeV_z0_Mpc_arb80": "0.366136619792256",
+    "R_L_1TeV_1e17G_Mpc_arb80": "108.100761142042",
+    "correct_coherent_regime": "D_IC << lambda_B",
+    "correct_diffusive_Ee_exponent": "-3/2",
+    "correct_diffusive_regime": "D_IC >> lambda_B",
+    "delta_1TeV_1e17G_deg_arb80": "0.194060456352547",
+    "paper_coherent_regime": "D_IC >> lambda_B (SWAPPED)",
+    "paper_diffusive_Ee_exponent": "-1",
+    "paper_diffusive_regime": "D_IC << lambda_B (SWAPPED)",
+    "paper_prefactor_deg": "0.2"
+  },
+  "exact_scaling_laws": {
+    "Td_coh_comoving": "B_0**2/(E_g**(5/2)*z1**7)",
+    "Td_coh_fixed_phys_B": "B_0**2/(E_g**(5/2)*z1**11)",
+    "Td_diff_comoving_comov_lam": "B_0**2*lam_B0/(E_g**2*z1**4)",
+    "Td_diff_comoving_phys_lam": "B_0**2*lam_B/(E_g**2*z1**3)",
+    "Td_diff_fixed_phys_B": "B_0**2*lam_B/(E_g**2*z1**7)",
+    "delta_coh_comoving": "B_0/(E_g*z1**2)",
+    "delta_diff_comoving": "B_0*sqrt(lam_B)/E_g**(3/4)"
+  },
+  "neronov_vovk_1006_3504_check": {
+    "delta_10TeV_1e16G_rad_arb80": "0.000338699391127469",
+    "exponents_match": true,
+    "paper_prefactor_rad": "3e-4"
+  },
+  "theorem": "T3_blazar_cascade_timing_deflection_aperture_bounds"
+}

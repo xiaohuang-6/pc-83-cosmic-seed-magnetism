@@ -47,11 +47,18 @@ def compute_theorem_1() -> dict:
     assert M * e_long == sp.zeros(3, 1)
 
     # Verify spectral integral relation: <B^2> = 2 int d^3k/(2pi)^3 P_B(k) = (1/pi^2) int k^2 P_B(k) dk
-    # So E_M(k) = k^2 P_B(k) / pi^2, H_M(k) = 2 k P_H(k) / pi^2 -> |H_M(k)| <= (2/k) E_M(k).
+    # With A(k) = i k x B(k) / k^2 (Coulomb gauge) and <B_i^*(k) B_j(k')> = (2pi)^3 delta^3(k-k') [P_ij P_B + i eps_ijl khat_l P_H]:
+    # <A_a^*(k) B_a(k')> = (2pi)^3 delta^3(k-k') (+2 P_H(k) / k) => <A.B> = (1/pi^2) int k P_H(k) dk.
+    # So E_M(k) = k^2 P_B(k) / pi^2 (<B^2> = int E_M dk) and H_M(k) = k P_H(k) / pi^2 (<A.B> = int H_M dk),
+    # yielding |H_M(k)| <= (1/k) E_M(k) = (2/k) (E_M(k)/2) and |<A.B>| <= lambda_B <B^2> = 2 lambda_B E_tot.
     k = sp.Symbol("k", positive=True)
+    R_curl_inv = sp.Matrix([[0, -sp.I, 0], [sp.I, 0, 0], [0, 0, 0]]) / k  # A(k) = i k x B(k) / k^2 at khat=(0,0,1)
+    # <A_a^*(k) B_a(k)> = sum_{a,d} R^*_{ad} <B_d^*(k) B_a(k)> = Tr(R^* M) = +2 P_H(k) / k
+    assert sp.simplify((R_curl_inv.conjugate() * M).trace() - 2 * PH / k) == 0
+    assert sp.simplify(M.trace() - 2 * PB) == 0
     EM_expr = k**2 * PB / sp.pi**2
-    HM_expr = 2 * k * PH / sp.pi**2
-    ratio_bound = sp.simplify((2 * EM_expr / k) / HM_expr.subs(PH, PB))
+    HM_expr = k * PH / sp.pi**2
+    ratio_bound = sp.simplify((EM_expr / k) / HM_expr.subs(PH, PB))
     assert ratio_bound == 1
 
     # --- Part (b): Analytic causal floor (compact support => P_B(k) = O(k^2), P_H(k) = O(k^3)) ---
@@ -172,7 +179,7 @@ def compute_theorem_1() -> dict:
     res = {
         "theorem": "T1_spectral_realizability_causality_smoothing",
         "hermitian_eigenvalues": ["0", "P_B - P_H", "P_B + P_H"],
-        "helicity_realizability": "|P_H(k)| <= P_B(k) <=> |H_M(k)| <= (2/k) E_M(k)",
+        "helicity_realizability": "|P_H(k)| <= P_B(k) <=> |H_M(k)| <= (1/k) E_M(k) [with <B^2>=int E_M dk, <A.B>=int H_M dk]",
         "analytic_causal_floor": {
             "P_B_min_index_nB": 2,
             "E_M_min_index": 4,

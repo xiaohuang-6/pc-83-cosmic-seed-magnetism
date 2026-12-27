@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Master deterministic verifier and 16-case adversarial tamper suite for PC-83."""
+"""Master deterministic verifier and 20-case adversarial tamper suite for PC-83."""
 from __future__ import annotations
 
 import copy
@@ -24,6 +24,7 @@ import prove_theorem_2  # noqa: E402
 import prove_theorem_3  # noqa: E402
 import prove_theorem_4  # noqa: E402
 import prove_theorem_5  # noqa: E402
+import prove_theorem_6  # noqa: E402
 
 flint.ctx.dps = 80
 
@@ -35,6 +36,7 @@ def load_bundle(root: Path) -> dict:
         "t3": json.loads((root / "data" / "theorem_3_results.json").read_text(encoding="utf-8")),
         "t4": json.loads((root / "data" / "theorem_4_results.json").read_text(encoding="utf-8")),
         "t5": json.loads((root / "data" / "theorem_5_results.json").read_text(encoding="utf-8")),
+        "t6": json.loads((root / "data" / "theorem_6_results.json").read_text(encoding="utf-8")),
         "audit": json.loads((root / "data" / "audit_results.json").read_text(encoding="utf-8")),
         "extract": json.loads((root / "data" / "pc83_literature_extract.json").read_text(encoding="utf-8")),
     }
@@ -106,17 +108,45 @@ def verify_t3(t3: dict, ref: dict | None = None) -> dict:
 def verify_t4(t4: dict, ref: dict | None = None) -> dict:
     assert t4["biermann_exact_signs_agree"] is True
     assert t4["barotropic_curl_residual"] == "0"
+    eid = t4["eps_ijk_C_jk_identity"]
+    assert eid["equals_minus_curl_C"] is True
+    assert eid["vector_form"] == "+K * [grad(rho_g) x V + rho_g * curl(V)]^i"
+    assert eid["index_form"] == "-K * eps^{ijk} * (rho_{g,k} * V_j + rho_g * V_{j,k})"
     osn = t4["osano_2606_16680_audit"]
     assert osn["eq_Cjk_product_rule_sign_wrong"] is True
     assert osn["eq_C2_full_overall_sign_flipped_vs_Ohm_final"] is True
+    assert osn["eq_C2_lambda_inherits_sign_and_index_errors"] is True
     assert osn["fig4_caption_claims_exceeds_falsely"] is True
-    assert osn["test_field_exact_z"] == "-K*(x + 1)*(y + 1) - K*x*(y + 1)" or sp.simplify(
-        sp.sympify(osn["test_field_exact_z"]) + sp.Symbol("K") * (1 + 2 * sp.Symbol("x")) * (1 + sp.Symbol("y"))
-    ) == 0
+    x_s, y_s, K_s = sp.symbols("x y K")
+    assert sp.simplify(sp.sympify(osn["test_field_exact_eps_Cjk_z"]) - K_s * (1 + 2 * x_s) * (1 + y_s)) == 0
+    assert sp.simplify(sp.sympify(osn["test_field_exact_curl_C_z"]) + K_s * (1 + 2 * x_s) * (1 + y_s)) == 0
+    assert sp.simplify(sp.sympify(osn["test_field_paper_Cjk_eps_z"]) - K_s * (1 + y_s)) == 0
+    assert sp.simplify(sp.sympify(osn["test_field_paper_C2_eps_z"]) + K_s * (1 + 2 * x_s) * (1 + y_s)) == 0
     if ref is None:
         ref = prove_theorem_4.compute_theorem_4()
     assert t4 == ref
     return {"t4_osano_B0_ratio": osn["eq_B_today_paper_over_exact"][:8]}
+
+
+def verify_t6(t6: dict, ref: dict | None = None) -> dict:
+    gh = t6["gaussian_hosking_integral"]
+    assert gh["cH_sharp_batchelor_lamB_exact"] == "2048*pi**2/625"
+    assert gh["cH_gauss_batchelor_lamB_exact"] == "81*sqrt(2)*pi**4/512"
+    assert gh["max_helical_over_nonhelical_factor"] == "2"
+    lb = t6["lagrangian_helicity_budget"]
+    assert lb["differential_form_pullback_residual"] == "0"
+    ts = t6["two_stage_partially_helical_decay"]
+    assert ts["families"]["hosking_ideal_mhd"]["t_c_exp_epsH"] == "-3/2"
+    assert ts["families"]["hosking_ideal_mhd"]["alpha_M_stage1"] == "1/3"
+    if ref is None:
+        ref = prove_theorem_6.compute_theorem_6()
+    assert t6 == ref
+    return {
+        "t6_cH_sharp": gh["cH_sharp_batchelor_lamB_arb80"][:10],
+        "t6_ewpt_M1_max": lb["cosmological_ceilings"]["M1_EWPT_rad_equip_G_Mpc12"],
+        "t6_carla_fH_ewpt": lb["benchmarks"]["carla_j1510_z1p72"]["fH_max_ewpt_eq"],
+        "t6_mw_fH_jpa10": lb["benchmarks"]["mw_dense_disk"]["fH_max_jpa10pG_1kpc_helical"],
+    }
 
 
 def verify_t5(t5: dict, ref: dict | None = None) -> dict:
@@ -226,9 +256,13 @@ def run_tamper_suite(bundle: dict, refs: dict) -> str:
         ("T11_dn_diffusive_Ee_exp", lambda b: b["t3"]["durrer_neronov_1303_7121_eq_e5_deflection_audit"].__setitem__("correct_diffusive_Ee_exponent", "-1")),
         ("T12_chernoff_chi2_95", lambda b: b["t3"]["chernoff_onesided_95_cl"].__setitem__("chi2_1_95_onesided_arb80", "3.84145882069412")),
         ("T13_barotropic_curl", lambda b: b["t4"].__setitem__("barotropic_curl_residual", "1")),
-        ("T14_osano_test_field", lambda b: b["t4"]["osano_2606_16680_audit"].__setitem__("test_field_exact_z", "-K*(1 + y)")),
+        ("T14_osano_test_field", lambda b: b["t4"]["osano_2606_16680_audit"].__setitem__("test_field_exact_eps_Cjk_z", "-K*(2*x + 1)*(y + 1)")),
         ("T15_alpha_omega_Dcrit", lambda b: b["t5"]["alpha_omega_local_dynamo"].__setitem__("D_crit_exact", "pi**2/4")),
         ("T16_source_count", lambda b: b["audit"].__setitem__("source_count", 20)),
+        ("T17_eps_Cjk_vector_sign", lambda b: b["t4"]["eps_ijk_C_jk_identity"].__setitem__("vector_form", "-K * [grad(rho_g) x V + rho_g * curl(V)]^i")),
+        ("T18_t6_cH_sharp", lambda b: b["t6"]["gaussian_hosking_integral"].__setitem__("cH_sharp_batchelor_lamB_exact", "1024*pi**2/625")),
+        ("T19_t6_pullback_res", lambda b: b["t6"]["lagrangian_helicity_budget"].__setitem__("differential_form_pullback_residual", "1")),
+        ("T20_t6_crossover_exp", lambda b: b["t6"]["two_stage_partially_helical_decay"]["families"]["hosking_ideal_mhd"].__setitem__("t_c_exp_epsH", "-1")),
     ]
     rejected = 0
     for name, mutate in cases:
@@ -241,6 +275,7 @@ def run_tamper_suite(bundle: dict, refs: dict) -> str:
             verify_t3(mut["t3"], refs["t3"])
             verify_t4(mut["t4"], refs["t4"])
             verify_t5(mut["t5"], refs["t5"])
+            verify_t6(mut["t6"], refs["t6"])
             verify_audit(mut["audit"], mut["extract"], refs["audit"])
         except Exception:
             caught = True
@@ -258,6 +293,7 @@ def main() -> None:
         "t3": prove_theorem_3.compute_theorem_3(),
         "t4": prove_theorem_4.compute_theorem_4(),
         "t5": prove_theorem_5.compute_theorem_5(),
+        "t6": prove_theorem_6.compute_theorem_6(),
         "audit": audit_literature.compute_audit(),
     }
     r1 = verify_t1(bundle["t1"], refs["t1"])
@@ -265,6 +301,7 @@ def main() -> None:
     r3 = verify_t3(bundle["t3"], refs["t3"])
     r4 = verify_t4(bundle["t4"], refs["t4"])
     r5 = verify_t5(bundle["t5"], refs["t5"])
+    r6 = verify_t6(bundle["t6"], refs["t6"])
     ra = verify_audit(bundle["audit"], bundle["extract"], refs["audit"])
     pyc_count, leak_hits = check_hygiene(ROOT)
     assert pyc_count == 0, f"Found {pyc_count} pyc/pycache artifacts"
@@ -285,6 +322,7 @@ def main() -> None:
         **r3,
         **r4,
         **r5,
+        **r6,
         **ra,
     }
     print("PC-83 VERIFICATION PASSED")

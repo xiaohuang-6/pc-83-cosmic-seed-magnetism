@@ -62,10 +62,10 @@
     },
     {
       "id": "F4",
-      "location": "eq:Cjk (L1491), eq:C2_full (L1503), eq:lambda_def (L1528), eq:B_today (L1782), fig:today (L1814-1818)",
+      "location": "eq:Cjk / Eq. (92) (L1491), eq:C2_full / Eq. (93) (L1503), eq:lambda_def / Eq. (95) (L1528), eq:C2_lambda / Eq. (96) (L1548), eq:B_today / Eq. (112) (L1783), fig:today (L1814-1818)",
       "paper": "arXiv:2606.16680 (Osano 2026)",
       "severity": "critical_multiple",
-      "summary": "Seven verified errors: product-rule sign error in eq:Cjk; overall sign flip in eq:C2_full vs eq:Ohm_final; free/dummy index collision eps^{ilk} C^{(2)}_{j,k}; phase-dropping lambda=1 assumption; 10^-17*1100^-2 = 8.264e-24 G != 10^-22.8 G (1.92x off); Fig. 4 caption 1.5e-25 G vs 1.0-1.4e-23 G body/table (67-93x off); caption claims 3.8e-24 exceeds 7.1e-24."
+      "summary": "Seven verified errors (checked via direct eps^{ijk} C_{j,k} = -K eps^{ijk}(rho_{g,k} V_j + rho_g V_{j,k}) = +K[grad rho_g x V + rho_g curl V]^i = -(curl C)^i from Eq. (80) eq:Ohm_final): product-rule sign error in Eq. (92) eq:Cjk (+K[rho_{g,k} V_j - rho_g V_{j,k}]); overall sign flip in Eq. (93) eq:C2_full (+K eps^{ijk}[rho_{g,k} V_j + rho_g V_{j,k}] = -K[grad rho_g x V + rho_g curl V]^i, inherited by Eq. (96) eq:C2_lambda); free/dummy index collision eps^{ilk} C^{(2)}_{j,k}; phase-dropping lambda=1 assumption; 10^-17*1100^-2 = 8.264e-24 G != 10^-22.8 G (1.92x off); Fig. 4 caption 1.5e-25 G vs 1.0-1.4e-23 G body/table (67-93x off); caption claims 3.8e-24 exceeds 7.1e-24."
     },
     {
       "id": "F5",

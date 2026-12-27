@@ -9,6 +9,11 @@
   },
   "biermann_exact_signs_agree": true,
   "biermann_mass_ratio_me_over_mp_arb80": "0.000544617021484666",
+  "eps_ijk_C_jk_identity": {
+    "equals_minus_curl_C": true,
+    "index_form": "-K * eps^{ijk} * (rho_{g,k} * V_j + rho_g * V_{j,k})",
+    "vector_form": "+K * [grad(rho_g) x V + rho_g * curl(V)]^i"
+  },
   "harrison_me_c_over_e_G_s_arb80": "5.68563010356572e-8",
   "harrison_mp_c_over_e_G_s_arb80": "0.000104396849148532",
   "osano_2606_16680_audit": {
@@ -17,16 +22,19 @@
     "eq_B_today_paper_log10": "-22.8",
     "eq_B_today_paper_over_exact": "1.91772076288",
     "eq_C2_full_index_collision": "eps^{ilk} C^{(2)}_{j,k} (free j, repeated l; should be eps^{ijk} C^{(2)}_{j,k})",
+    "eq_C2_full_index_form_eq_minus_exact": "+K * eps^{ijk} * (rho_{g,k} * V_j + rho_g * V_{j,k}) = -K * [grad(rho_g) x V + rho_g * curl(V)]^i",
     "eq_C2_full_overall_sign_flipped_vs_Ohm_final": true,
+    "eq_C2_lambda_inherits_sign_and_index_errors": true,
     "eq_Cjk_product_rule_sign_wrong": true,
     "eq_lambda_def_drops_relative_phase": true,
     "fig4_caption_10Mpc_harr_over_scat": "0.535211267606",
     "fig4_caption_claims_exceeds_falsely": true,
     "fig4_caption_ratio_tak_1e23_over_1p5e25": "66.6666666667",
     "fig4_caption_ratio_tot_1p4e23_over_1p5e25": "93.3333333333",
-    "test_field_exact_z": "K*(-2*x - 1)*(y + 1)",
-    "test_field_paper_C2_z": "K*(2*x + 1)*(y + 1)",
-    "test_field_paper_Cjk_z": "-K*(y + 1)"
+    "test_field_exact_curl_C_z": "K*(-2*x - 1)*(y + 1)",
+    "test_field_exact_eps_Cjk_z": "K*(2*x + 1)*(y + 1)",
+    "test_field_paper_C2_eps_z": "-K*(2*x + 1)*(y + 1)",
+    "test_field_paper_Cjk_eps_z": "K*(y + 1)"
   },
   "theorem": "T4_biermann_harrison_second_order_thomson_audit"
 }

@@ -1,0 +1,196 @@
+{
+  "gaussian_hosking_integral": {
+    "EH_form": "2*pi^2 * int_0^oo [E_M(k)^2 + k^2 * H_M(k)^2] / k^4 dk",
+    "P_form": "(2/pi^2) * int_0^oo [P_B(k)^2 + P_H(k)^2] dk",
+    "cH_gauss_batchelor_Lint_arb80": "0.30010543871903535652",
+    "cH_gauss_batchelor_Lint_exact": "2*sqrt(2)/(3*pi)",
+    "cH_gauss_batchelor_lamB_arb80": "21.793628649875893859",
+    "cH_gauss_batchelor_lamB_exact": "81*sqrt(2)*pi**4/512",
+    "cH_gauss_white_noise_n0_arb80": "34.4393144096804",
+    "cH_sharp_batchelor_Lint_arb80": "0.44534235351211967172",
+    "cH_sharp_batchelor_Lint_exact": "2097152/(151875*pi**3)",
+    "cH_sharp_batchelor_lamB_arb80": "32.340719701489610322",
+    "cH_sharp_batchelor_lamB_exact": "2048*pi**2/625",
+    "ir_divergence_index": "-1/2",
+    "jpa_2503_09599_tab_brec_hosking": [
+      {
+        "IH_gaussian_G4_Mpc5": "2.48963169762e-57",
+        "MH_b_lam_54_G_Mpc54": "2.96207708292e-15",
+        "b_pmf_nG": "4.45e-3",
+        "b_rec_nG": "5.45e-2",
+        "lamB_sharp_kpc": "0.3874002379"
+      },
+      {
+        "IH_gaussian_G4_Mpc5": "1.15957119217e-54",
+        "MH_b_lam_54_G_Mpc54": "1.37605861702e-14",
+        "b_pmf_nG": "9.25e-3",
+        "b_rec_nG": "1.04e-1",
+        "lamB_sharp_kpc": "0.7893741059"
+      },
+      {
+        "IH_gaussian_G4_Mpc5": "4.90370195270e-52",
+        "MH_b_lam_54_G_Mpc54": "6.24012941075e-14",
+        "b_pmf_nG": "1.93e-2",
+        "b_rec_nG": "1.89e-1",
+        "lamB_sharp_kpc": "1.640534749"
+      },
+      {
+        "IH_gaussian_G4_Mpc5": "2.35553151106e-49",
+        "MH_b_lam_54_G_Mpc54": "2.92135819057e-13",
+        "b_pmf_nG": "3.66e-2",
+        "b_rec_nG": "3.65e-1",
+        "lamB_sharp_kpc": "3.331451967"
+      }
+    ],
+    "max_helical_over_nonhelical_factor": "2"
+  },
+  "lagrangian_helicity_budget": {
+    "benchmarks": {
+      "carla_j1510_z1p72": {
+        "B0_req_1Mpc_helical_nG": "0.5032353383",
+        "B0_req_1kpc_helical_nG": "15.91369868",
+        "B0_req_1kpc_hosking_nG": "5992.105971",
+        "Delta_gas": "31589.8617856",
+        "M1_req_fH1_G_Mpc12": "5.03235338291e-10",
+        "MH_req_fH1_sharp_G_Mpc54": "1.06556386717e-9",
+        "T_max_fixed_g10p75_MeV": "161.0198345",
+        "fH_max_bbn_0p2_causal": "161.0198345",
+        "fH_max_bbn_0p2_hosking_1sig": "2.842431396e-5",
+        "fH_max_ewpt_bubble_1e2": "0.0001569423264",
+        "fH_max_ewpt_eq": "0.01569423264",
+        "fH_max_jpa10pG_1kpc_helical": "3.948732723e-7",
+        "fH_max_jpa10pG_1kpc_hosking_1sig": "2.785101514e-12",
+        "fH_max_qcd_eq": "26.02784544",
+        "lam_min_causal_Bbbn0p2_Mpc": "5.313803707e-7"
+      },
+      "coma_bulk_1Mpc": {
+        "B0_req_1Mpc_helical_nG": "8.914299476",
+        "B0_req_1kpc_helical_nG": "281.8949009",
+        "B0_req_1kpc_hosking_nG": "207465.7778",
+        "Delta_gas": "2265.15572821",
+        "M1_req_fH1_G_Mpc12": "8.91429947574e-9",
+        "MH_req_fH1_sharp_G_Mpc54": "3.68932120946e-8",
+        "T_max_fixed_g10p75_MeV": "0.5131533836",
+        "fH_max_bbn_0p2_causal": "0.5131533836",
+        "fH_max_bbn_0p2_hosking_1sig": "2.371133602e-8",
+        "fH_max_ewpt_bubble_1e2": "5.001587916e-7",
+        "fH_max_ewpt_eq": "5.001587916e-5",
+        "fH_max_jpa10pG_1kpc_helical": "1.258419849e-9",
+        "fH_max_jpa10pG_1kpc_hosking_1sig": "2.323309471e-15",
+        "fH_max_qcd_eq": "0.08294802314",
+        "lam_min_causal_Bbbn0p2_Mpc": "0.0001667391896"
+      },
+      "coma_core_300kpc": {
+        "B0_req_1Mpc_helical_nG": "4.288894335",
+        "B0_req_1kpc_helical_nG": "135.6267474",
+        "B0_req_1kpc_hosking_nG": "63326.18842",
+        "Delta_gas": "13590.9343692",
+        "M1_req_fH1_G_Mpc12": "4.28889433496e-9",
+        "MH_req_fH1_sharp_G_Mpc54": "1.12611656986e-8",
+        "T_max_fixed_g10p75_MeV": "2.216822617",
+        "fH_max_bbn_0p2_causal": "2.216822617",
+        "fH_max_bbn_0p2_hosking_1sig": "2.544967640e-7",
+        "fH_max_ewpt_bubble_1e2": "2.160685980e-6",
+        "fH_max_ewpt_eq": "0.0002160685980",
+        "fH_max_jpa10pG_1kpc_helical": "5.436373748e-9",
+        "fH_max_jpa10pG_1kpc_hosking_1sig": "2.493637397e-14",
+        "fH_max_qcd_eq": "0.3583354600",
+        "lam_min_causal_Bbbn0p2_Mpc": "3.859703464e-5"
+      },
+      "mw_dense_disk": {
+        "B0_req_1Mpc_helical_nG": "0.06303361609",
+        "B0_req_1kpc_helical_nG": "1.993297960",
+        "B0_req_1kpc_hosking_nG": "167.2023650",
+        "Delta_gas": "2265155.72821",
+        "M1_req_fH1_G_Mpc12": "6.30336160883e-11",
+        "MH_req_fH1_sharp_G_Mpc54": "2.97332523039e-11",
+        "T_max_fixed_g10p75_MeV": "10263.06767",
+        "fH_max_bbn_0p2_causal": "10263.06767",
+        "fH_max_bbn_0p2_hosking_1sig": "0.03650598995",
+        "fH_max_ewpt_bubble_1e2": "0.01000317583",
+        "fH_max_ewpt_eq": "1.000317583",
+        "fH_max_jpa10pG_1kpc_helical": "2.516839698e-5",
+        "fH_max_jpa10pG_1kpc_hosking_1sig": "3.576968930e-9",
+        "fH_max_qcd_eq": "1658.960463",
+        "lam_min_causal_Bbbn0p2_Mpc": "8.336959482e-9"
+      },
+      "mw_warm_ism": {
+        "B0_req_1Mpc_helical_nG": "0.1409474504",
+        "B0_req_1kpc_helical_nG": "4.457149738",
+        "B0_req_1kpc_hosking_nG": "250.0258528",
+        "Delta_gas": "453031.145641",
+        "M1_req_fH1_G_Mpc12": "1.40947450441e-10",
+        "MH_req_fH1_sharp_G_Mpc54": "4.44615825944e-11",
+        "T_max_fixed_g10p75_MeV": "2052.613535",
+        "fH_max_bbn_0p2_causal": "2052.613535",
+        "fH_max_bbn_0p2_hosking_1sig": "0.01632597502",
+        "fH_max_ewpt_bubble_1e2": "0.002000635166",
+        "fH_max_ewpt_eq": "0.2000635166",
+        "fH_max_jpa10pG_1kpc_helical": "5.033679396e-6",
+        "fH_max_jpa10pG_1kpc_hosking_1sig": "1.599669136e-9",
+        "fH_max_qcd_eq": "331.7920926",
+        "lam_min_causal_Bbbn0p2_Mpc": "4.168479741e-8"
+      }
+    },
+    "cosmological_ceilings": {
+      "B0_BBN_dNeff_0p2_uG": "0.690348486224",
+      "B0_EWPT_rad_equip_uG": "2.60962848135",
+      "B0_QCD_rad_equip_uG": "3.53596926129",
+      "M1_BBN_dNeff_0p2_G_Mpc12": "6.38573392165e-9",
+      "M1_EWPT_bbn0p2_G_Mpc12": "1.66774968364e-11",
+      "M1_EWPT_bubble_1e2_G_Mpc12": "6.30436245031e-12",
+      "M1_EWPT_rad_equip_G_Mpc12": "6.30436245031e-11",
+      "M1_JPA25_10pG_1kpc_G_Mpc12": "3.16227766017e-13",
+      "M1_QCD_rad_equip_G_Mpc12": "2.56738051128e-9",
+      "M1_void_bns26_G_Mpc12": "2.100000000e-17",
+      "MH_BBN_dNeff_0p2_G_Mpc54": "5.68099596855e-12",
+      "MH_JPA25_10pG_1kpc_G_Mpc54": "1.77827941004e-15",
+      "ewpt_eq_over_void_M1": "3002077.357",
+      "ewpt_eq_stage2_eps_min_for_void": "1.109573925e-13",
+      "rH0_BBN_1MeV_Mpc": "8.55627793453e-5",
+      "rH0_EWPT_100GeV_Mpc": "5.83613030733e-10",
+      "rH0_QCD_150MeV_Mpc": "5.27185574986e-7"
+    },
+    "differential_form_pullback_residual": "0",
+    "ne0_cm3": "2.20735375398e-7",
+    "rho_b0_g_cm3": "4.20748522193e-31"
+  },
+  "theorem": "T6_gaussian_hosking_lagrangian_helicity_budget_two_stage_decay",
+  "two_stage_partially_helical_decay": {
+    "alpha_M_formula": "(-p/2 + q)/(p*(gamma + 1) - q*(gamma - 1))",
+    "conformal_Rt_EWPT_to_rec": "1.175222809e+12",
+    "conformal_Rt_QCD_to_rec": "960178276.7",
+    "families": {
+      "hosking_ideal_mhd": {
+        "B_c_exp_epsH": "5/6",
+        "alpha_M_stage1": "1/3",
+        "lam_c_exp_epsH": "-2/3",
+        "t_c_exp_epsH": "-3/2"
+      },
+      "hosking_sweet_parker_reconn": {
+        "B_c_exp_epsH": "5/6",
+        "alpha_M_stage1": "6/17",
+        "lam_c_exp_epsH": "-2/3",
+        "t_c_exp_epsH": "-17/12"
+      },
+      "loitsyansky_batchelor_ideal": {
+        "B_c_exp_epsH": "5/8",
+        "alpha_M_stage1": "4/7",
+        "lam_c_exp_epsH": "-1/4",
+        "t_c_exp_epsH": "-7/8"
+      },
+      "saffman_ideal": {
+        "B_c_exp_epsH": "3/4",
+        "alpha_M_stage1": "2/5",
+        "lam_c_exp_epsH": "-1/2",
+        "t_c_exp_epsH": "-5/4"
+      }
+    },
+    "hosking_ideal_epsH_crit_stage2_EWPT": "8.979521447e-9",
+    "hosking_ideal_epsH_crit_stage2_QCD": "1.027461165e-6",
+    "hosking_ideal_nonhelical_EWPT_M1_at_rec_G_Mpc12": "5.974035097e-15",
+    "hosking_ideal_nonhelical_QCD_M1_at_rec_G_Mpc12": "2.602393396e-12",
+    "lcdm_z10_to_z0_hosking_M1_frac_drop": "0.1210369915",
+    "piecewise_survival_law": "max(epsilon_H^(1/2), R_t^(-(2q-p)/(2*(p*(1+gamma)+q*(1-gamma)))))"
+  }
+}

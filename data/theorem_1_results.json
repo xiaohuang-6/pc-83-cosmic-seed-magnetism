@@ -12,7 +12,7 @@
   "batchelor_sharp_cutoff_prefactor_arb80": "1.823006025894550506322063149216302693089",
   "batchelor_sharp_cutoff_prefactor_exact": "sqrt(15*sqrt(pi)/8)",
   "gaussian_normalization_exact": "2*pi**2*lambda**(n + 3)/gamma(n/2 + 3/2)",
-  "helicity_realizability": "|P_H(k)| <= P_B(k) <=> |H_M(k)| <= (2/k) E_M(k)",
+  "helicity_realizability": "|P_H(k)| <= P_B(k) <=> |H_M(k)| <= (1/k) E_M(k) [with <B^2>=int E_M dk, <A.B>=int H_M dk]",
   "hermitian_eigenvalues": [
     "0",
     "P_B - P_H",

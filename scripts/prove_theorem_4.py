@@ -46,6 +46,17 @@ def cross(a, b):
     ]
 
 
+def eps_contract(vec, coords):
+    """Exact index contraction eps^{ijk} vec_{j,k} = -(curl vec)^i."""
+    lev = sp.LeviCivita
+    return [
+        sp.simplify(
+            sum(lev(i, j, k) * sp.diff(vec[j], coords[k]) for j in range(3) for k in range(3))
+        )
+        for i in range(3)
+    ]
+
+
 def compute_theorem_4() -> dict:
     x, y, z = sp.symbols("x y z", real=True)
     coords = (x, y, z)
@@ -117,44 +128,115 @@ def compute_theorem_4() -> dict:
     deficit_lah24_vs_void = B_bns26_min_G / B_lah24_G
     deficit_ifront_vs_void = B_bns26_min_G / B_bier_ifront
 
-    # --- Part (d): Exact second-order Thomson-scattering curl identity & audit of 2606.16680 ---
-    # From eq:Ohm_final (line 1349): C_j = -K * rho_g * V_j where K = 4 sigma_T / (3 e), V_j = u_e_j - u_g_j + u_e^l Pi_jl / 8.
+    # --- Part (d): Exact second-order Thomson-scattering contraction identity & audit of 2606.16680 ---
+    # From eq:Ohm_final (Eq. 80, line 1349): C_j = -K * rho_g * V_j where K = 4 sigma_T / (3 e),
+    # V_j = u_e_j - u_g_j + u_e^l Pi_jl / 8.
+    # Product rule: C_{j,k} = -K (rho_{g,k} V_j + rho_g V_{j,k}).
+    # Contracting with eps^{ijk}: since (curl A)^i = eps^{ijk} A_{k,j} = -eps^{ijk} A_{j,k},
+    #   eps^{ijk} C_{j,k} = -(curl C)^i
+    #                     = -K eps^{ijk} (rho_{g,k} V_j + rho_g V_{j,k})
+    #                     = +K [grad(rho_g) x V + rho_g curl(V)]^i.
     K_sym = sp.Symbol("K", positive=True)
     rho_g = sp.Function("rho_g")(x, y, z)
     V = [sp.Function(f"V_{i}")(x, y, z) for i in range(3)]
     C_vec = [-K_sym * rho_g * V[i] for i in range(3)]
+    lev = sp.LeviCivita
+
+    # Exact derivative tensor C_{j,k} and direct contraction eps^{ijk} C_{j,k}
+    C_jk = [[sp.diff(C_vec[j], coords[k]) for k in range(3)] for j in range(3)]
+    expected_C_jk = [
+        [-K_sym * (sp.diff(rho_g, coords[k]) * V[j] + rho_g * sp.diff(V[j], coords[k])) for k in range(3)]
+        for j in range(3)
+    ]
+    for j in range(3):
+        for k in range(3):
+            assert sp.simplify(C_jk[j][k] - expected_C_jk[j][k]) == 0
+
+    eps_C_jk = eps_contract(C_vec, coords)
     curl_C = [sp.simplify(comp) for comp in curl(C_vec, coords)]
-    # Exact identity: curl(-K rho_g V) = -K (grad(rho_g) x V + rho_g curl(V))
-    expected_curl_C = [
-        sp.simplify(-K_sym * (cross(grad(rho_g, coords), V)[i] + rho_g * curl(V, coords)[i]))
+    expected_eps_vec = [
+        sp.simplify(+K_sym * (cross(grad(rho_g, coords), V)[i] + rho_g * curl(V, coords)[i]))
+        for i in range(3)
+    ]
+    expected_eps_idx = [
+        sp.simplify(
+            -K_sym
+            * sum(
+                lev(i, j, k) * (sp.diff(rho_g, coords[k]) * V[j] + rho_g * sp.diff(V[j], coords[k]))
+                for j in range(3)
+                for k in range(3)
+            )
+        )
         for i in range(3)
     ]
     for i in range(3):
-        assert sp.simplify(curl_C[i] - expected_curl_C[i]) == 0
+        assert sp.simplify(eps_C_jk[i] - expected_eps_vec[i]) == 0
+        assert sp.simplify(eps_C_jk[i] - expected_eps_idx[i]) == 0
+        assert sp.simplify(eps_C_jk[i] + curl_C[i]) == 0
 
-    # Check exact tensor partial derivative C_{j,k} = -K (rho_{g,k} V_j + rho_g V_{j,k}):
-    # Paper eq:Cjk (line 1491) writes +K (rho_{g,k} V_j - rho_g V_{j,k}) -> relative sign ERROR between the two terms!
-    # Check concrete non-trivial vector field: rho_g = 1 + x, V = (0, y, 0) -> curl(V)=0, grad(rho_g)xV = (0,0,y).
-    # Exact: curl_z(C) = -K y.  Paper eq:Cjk term: +K y.  Paper eq:C2_full flips sign of second term too!
+    # Direct contraction audit of Osano 2026 eq:Cjk (Eq. 92, L1486-1491) and eq:C2_full (Eq. 93, L1496-1503, with l->j):
+    #   eq:Cjk (Eq. 92):     +K (rho_{g,k} V_j - rho_g V_{j,k})           [first term sign flipped -> relative sign error]
+    #   eq:C2_full (Eq. 93): +K eps^{ijk} (rho_{g,k} V_j + rho_g V_{j,k}) [overall sign flipped vs eq:Ohm_final, plus ilk collision]
+    paper_eq92_eps = [
+        sp.simplify(
+            +K_sym
+            * sum(
+                lev(i, j, k) * (sp.diff(rho_g, coords[k]) * V[j] - rho_g * sp.diff(V[j], coords[k]))
+                for j in range(3)
+                for k in range(3)
+            )
+        )
+        for i in range(3)
+    ]
+    paper_eq93_eps = [
+        sp.simplify(
+            +K_sym
+            * sum(
+                lev(i, j, k) * (sp.diff(rho_g, coords[k]) * V[j] + rho_g * sp.diff(V[j], coords[k]))
+                for j in range(3)
+                for k in range(3)
+            )
+        )
+        for i in range(3)
+    ]
+    for i in range(3):
+        assert sp.simplify(eps_C_jk[i] + paper_eq93_eps[i]) == 0  # exact overall sign flip vs eq:Ohm_final!
+        assert sp.simplify(curl_C[i] - paper_eq93_eps[i]) == 0    # eq:C2_full equals +(curl C)^i = -eps^{ijk} C_{j,k}
+        assert sp.simplify(eps_C_jk[i] - paper_eq92_eps[i]) != 0
+
+    # Concrete non-trivial test field: rho_g = 1 + x, V = (0, x*(1 + y), 0)
+    #   grad(rho_g) x V = (0, 0, x*(1 + y)),  curl(V) = (0, 0, 1 + y)
+    #   Exact eps^{2jk} C_{j,k}  = +K*(1 + 2x)*(1 + y)
+    #   Exact (curl C)^2         = -K*(1 + 2x)*(1 + y)
+    #   Eq. (92) eps^{2jk} (...) = +K*(1 + y)           [wrong x-dependence and wrong density-gradient sign]
+    #   Eq. (93) (with l->j)     = -K*(1 + 2x)*(1 + y)  [exact overall sign flip relative to eq:Ohm_final]
     test_rho = 1 + x
-    test_V = [sp.Integer(0), x * (1 + y), sp.Integer(0)]  # grad(rho)xV = (0,0,x(1+y)); curl(V)=(0,0,1+y)
-    # Exact: -K * (x*(1+y) + (1+x)*(1+y)) = -K*(1+2x)*(1+y)
-    # Paper eq:Cjk: +K * (x*(1+y) - (1+x)*(1+y)) = -K*(1+y)  [WRONG x-dependence and wrong sign!]
-    # Paper eq:C2_full: +K * (x*(1+y) + (1+x)*(1+y)) = +K*(1+2x)*(1+y) [opposite overall sign from eq:Ohm_final!]
-    exact_z = sp.simplify(curl([-K_sym * test_rho * v for v in test_V], coords)[2])
-    paper_cjk_z = sp.simplify(
-        K_sym * (sp.diff(test_rho, x) * test_V[1] - sp.diff(test_rho, y) * test_V[0])
-        - K_sym * test_rho * (sp.diff(test_V[1], x) - sp.diff(test_V[0], y))
+    test_V = [sp.Integer(0), x * (1 + y), sp.Integer(0)]
+    test_C = [-K_sym * test_rho * v for v in test_V]
+    exact_eps_z = sp.simplify(eps_contract(test_C, coords)[2])
+    exact_curl_z = sp.simplify(curl(test_C, coords)[2])
+    paper_cjk_eps_z = sp.simplify(
+        +K_sym
+        * sum(
+            lev(2, j, k) * (sp.diff(test_rho, coords[k]) * test_V[j] - test_rho * sp.diff(test_V[j], coords[k]))
+            for j in range(3)
+            for k in range(3)
+        )
     )
-    paper_c2_z = sp.simplify(
-        K_sym * (sp.diff(test_rho, x) * test_V[1] - sp.diff(test_rho, y) * test_V[0])
-        + K_sym * test_rho * (sp.diff(test_V[1], x) - sp.diff(test_V[0], y))
+    paper_c2_eps_z = sp.simplify(
+        +K_sym
+        * sum(
+            lev(2, j, k) * (sp.diff(test_rho, coords[k]) * test_V[j] + test_rho * sp.diff(test_V[j], coords[k]))
+            for j in range(3)
+            for k in range(3)
+        )
     )
-    assert sp.simplify(exact_z + K_sym * (1 + 2 * x) * (1 + y)) == 0
-    assert sp.simplify(paper_cjk_z + K_sym * (1 + y)) == 0
-    assert sp.simplify(paper_c2_z - K_sym * (1 + 2 * x) * (1 + y)) == 0
-    assert sp.simplify(exact_z - paper_cjk_z) != 0
-    assert sp.simplify(exact_z + paper_c2_z) == 0  # exact overall sign flip!
+    assert sp.simplify(exact_eps_z - K_sym * (1 + 2 * x) * (1 + y)) == 0
+    assert sp.simplify(exact_curl_z + K_sym * (1 + 2 * x) * (1 + y)) == 0
+    assert sp.simplify(paper_cjk_eps_z - K_sym * (1 + y)) == 0
+    assert sp.simplify(paper_c2_eps_z + K_sym * (1 + 2 * x) * (1 + y)) == 0
+    assert sp.simplify(exact_eps_z - paper_cjk_eps_z) != 0
+    assert sp.simplify(exact_eps_z + paper_c2_eps_z) == 0  # exact overall sign flip!
 
     # Check Osano 2026 eq:B_today: 10^{-17} * 1100^{-2} vs 10^{-22.8}
     B_rec = flint.arb("1e-17")
@@ -183,9 +265,16 @@ def compute_theorem_4() -> dict:
             "void_deficit_lah24_vs_2p1e17G": arb_str(deficit_lah24_vs_void, 10),
             "void_deficit_ifront_vs_2p1e17G": arb_str(deficit_ifront_vs_void, 10),
         },
+        "eps_ijk_C_jk_identity": {
+            "vector_form": "+K * [grad(rho_g) x V + rho_g * curl(V)]^i",
+            "index_form": "-K * eps^{ijk} * (rho_{g,k} * V_j + rho_g * V_{j,k})",
+            "equals_minus_curl_C": True,
+        },
         "osano_2606_16680_audit": {
             "eq_Cjk_product_rule_sign_wrong": True,
             "eq_C2_full_overall_sign_flipped_vs_Ohm_final": True,
+            "eq_C2_full_index_form_eq_minus_exact": "+K * eps^{ijk} * (rho_{g,k} * V_j + rho_g * V_{j,k}) = -K * [grad(rho_g) x V + rho_g * curl(V)]^i",
+            "eq_C2_lambda_inherits_sign_and_index_errors": True,
             "eq_C2_full_index_collision": "eps^{ilk} C^{(2)}_{j,k} (free j, repeated l; should be eps^{ijk} C^{(2)}_{j,k})",
             "eq_lambda_def_drops_relative_phase": True,
             "eq_B_today_exact_G": arb_str(B_today_exact, 15),
@@ -196,9 +285,10 @@ def compute_theorem_4() -> dict:
             "fig4_caption_ratio_tot_1p4e23_over_1p5e25": arb_str(fig4_ratio_tot, 12),
             "fig4_caption_10Mpc_harr_over_scat": arb_str(harr_over_scat_10Mpc, 12),
             "fig4_caption_claims_exceeds_falsely": True,
-            "test_field_exact_z": str(exact_z),
-            "test_field_paper_Cjk_z": str(paper_cjk_z),
-            "test_field_paper_C2_z": str(paper_c2_z),
+            "test_field_exact_eps_Cjk_z": str(exact_eps_z),
+            "test_field_exact_curl_C_z": str(exact_curl_z),
+            "test_field_paper_Cjk_eps_z": str(paper_cjk_eps_z),
+            "test_field_paper_C2_eps_z": str(paper_c2_eps_z),
         },
     }
 

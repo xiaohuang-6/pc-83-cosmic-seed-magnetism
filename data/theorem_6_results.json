@@ -42,7 +42,17 @@
         "lamB_sharp_kpc": "3.331451967"
       }
     ],
-    "max_helical_over_nonhelical_factor": "2"
+    "max_helical_over_nonhelical_factor": "2",
+    "zsb22_2206_07513_comparison": {
+      "s_2_eq36": {
+        "Sp_over_k2_EM2_xi5_exact": "131072/13125",
+        "cH_xiM_B2_exact": "65536*pi**2/13125"
+      },
+      "s_5_3_eq35": {
+        "Sp_over_k2_EM2_xi5_exact": "5120/323",
+        "cH_xiM_B2_exact": "2560*pi**2/323"
+      }
+    }
   },
   "lagrangian_helicity_budget": {
     "benchmarks": {
@@ -60,6 +70,7 @@
         "fH_max_ewpt_eq": "0.01569423264",
         "fH_max_jpa10pG_1kpc_helical": "3.948732723e-7",
         "fH_max_jpa10pG_1kpc_hosking_1sig": "2.785101514e-12",
+        "fH_max_qcd_bbn0p2": "0.9921058511",
         "fH_max_qcd_eq": "26.02784544",
         "lam_min_causal_Bbbn0p2_Mpc": "5.313803707e-7"
       },
@@ -77,6 +88,7 @@
         "fH_max_ewpt_eq": "5.001587916e-5",
         "fH_max_jpa10pG_1kpc_helical": "1.258419849e-9",
         "fH_max_jpa10pG_1kpc_hosking_1sig": "2.323309471e-15",
+        "fH_max_qcd_bbn0p2": "0.003161737658",
         "fH_max_qcd_eq": "0.08294802314",
         "lam_min_causal_Bbbn0p2_Mpc": "0.0001667391896"
       },
@@ -94,6 +106,7 @@
         "fH_max_ewpt_eq": "0.0002160685980",
         "fH_max_jpa10pG_1kpc_helical": "5.436373748e-9",
         "fH_max_jpa10pG_1kpc_hosking_1sig": "2.493637397e-14",
+        "fH_max_qcd_bbn0p2": "0.01365870668",
         "fH_max_qcd_eq": "0.3583354600",
         "lam_min_causal_Bbbn0p2_Mpc": "3.859703464e-5"
       },
@@ -111,6 +124,7 @@
         "fH_max_ewpt_eq": "1.000317583",
         "fH_max_jpa10pG_1kpc_helical": "2.516839698e-5",
         "fH_max_jpa10pG_1kpc_hosking_1sig": "3.576968930e-9",
+        "fH_max_qcd_bbn0p2": "63.23475317",
         "fH_max_qcd_eq": "1658.960463",
         "lam_min_causal_Bbbn0p2_Mpc": "8.336959482e-9"
       },
@@ -128,6 +142,7 @@
         "fH_max_ewpt_eq": "0.2000635166",
         "fH_max_jpa10pG_1kpc_helical": "5.033679396e-6",
         "fH_max_jpa10pG_1kpc_hosking_1sig": "1.599669136e-9",
+        "fH_max_qcd_bbn0p2": "12.64695063",
         "fH_max_qcd_eq": "331.7920926",
         "lam_min_causal_Bbbn0p2_Mpc": "4.168479741e-8"
       }
@@ -141,6 +156,7 @@
       "M1_EWPT_bubble_1e2_G_Mpc12": "6.30436245031e-12",
       "M1_EWPT_rad_equip_G_Mpc12": "6.30436245031e-11",
       "M1_JPA25_10pG_1kpc_G_Mpc12": "3.16227766017e-13",
+      "M1_QCD_bbn0p2_G_Mpc12": "5.01245095347e-10",
       "M1_QCD_rad_equip_G_Mpc12": "2.56738051128e-9",
       "M1_void_bns26_G_Mpc12": "2.100000000e-17",
       "MH_BBN_dNeff_0p2_G_Mpc54": "5.68099596855e-12",
@@ -191,6 +207,7 @@
     "hosking_ideal_nonhelical_EWPT_M1_at_rec_G_Mpc12": "5.974035097e-15",
     "hosking_ideal_nonhelical_QCD_M1_at_rec_G_Mpc12": "2.602393396e-12",
     "lcdm_z10_to_z0_hosking_M1_frac_drop": "0.1210369915",
-    "piecewise_survival_law": "max(epsilon_H^(1/2), R_t^(-(2q-p)/(2*(p*(1+gamma)+q*(1-gamma)))))"
+    "piecewise_survival_law": "max(epsilon_H^(1/2), R_t^(-(2q-p)/(2*(p*(1+gamma)+q*(1-gamma)))))",
+    "prior_work_bb24_2406_11798": "Eqs. (19)-(20) max(helical, nonhelical) law, Eqs. (21)-(23) switch-over time t_* (exponent 3/2 for Hosking ideal), Eq. (25) C_M^2 non-Gaussian/resistive factor"
   }
 }

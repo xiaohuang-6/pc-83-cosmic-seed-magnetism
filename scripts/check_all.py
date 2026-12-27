@@ -133,6 +133,9 @@ def verify_t6(t6: dict, ref: dict | None = None) -> dict:
     assert gh["cH_sharp_batchelor_lamB_exact"] == "2048*pi**2/625"
     assert gh["cH_gauss_batchelor_lamB_exact"] == "81*sqrt(2)*pi**4/512"
     assert gh["max_helical_over_nonhelical_factor"] == "2"
+    zsb = gh["zsb22_2206_07513_comparison"]
+    assert zsb["s_5_3_eq35"]["cH_xiM_B2_exact"] == "2560*pi**2/323"
+    assert zsb["s_2_eq36"]["cH_xiM_B2_exact"] == "65536*pi**2/13125"
     lb = t6["lagrangian_helicity_budget"]
     assert lb["differential_form_pullback_residual"] == "0"
     ts = t6["two_stage_partially_helical_decay"]
@@ -145,6 +148,8 @@ def verify_t6(t6: dict, ref: dict | None = None) -> dict:
         "t6_cH_sharp": gh["cH_sharp_batchelor_lamB_arb80"][:10],
         "t6_ewpt_M1_max": lb["cosmological_ceilings"]["M1_EWPT_rad_equip_G_Mpc12"],
         "t6_carla_fH_ewpt": lb["benchmarks"]["carla_j1510_z1p72"]["fH_max_ewpt_eq"],
+        "t6_carla_fH_qcd_bbn0p2": lb["benchmarks"]["carla_j1510_z1p72"]["fH_max_qcd_bbn0p2"],
+        "t6_mw_fH_qcd_bbn0p2": lb["benchmarks"]["mw_dense_disk"]["fH_max_qcd_bbn0p2"],
         "t6_mw_fH_jpa10": lb["benchmarks"]["mw_dense_disk"]["fH_max_jpa10pG_1kpc_helical"],
     }
 

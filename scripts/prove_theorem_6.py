@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Theorem 6 (NEW): Exact Gaussian Hosking integral & realizability envelope,
-Lagrangian differential-form helicity-budget bounds for galaxies and clusters,
-and unified two-stage (p, q, gamma) partially helical decay-to-blazar law.
+"""Theorem 6: Helical Gaussian Hosking integral extension & Batchelor constants
+(extending Zhou, Sharma & Brandenburg 2022, arXiv:2206.07513, Eqs. 31, 35, 36),
+NEW Lagrangian differential-form helicity-budget bounds for galaxies and clusters,
+and unified (p, q, gamma) two-stage partially helical decay-to-blazar law
+(extending Brandenburg & Banerjee 2024, arXiv:2406.11798, Eqs. 19-23, 25).
 
-Directly advances PC-83 by proving sharp conservative upper bounds on the
-net helical fraction f_{H,ord} of observed galactic/cluster fields from
-EWPT, QCD, BBN-allowed causal, and JPA25 recombination seeds, separating
-direct primordial helicity supply from open-boundary dynamo shedding.
+Directly advances PC-83 by computing sharp conservative upper bounds on the
+un-shed net helical fraction f_{H,ord} of observed galactic/cluster fields
+from EWPT, QCD, BBN-capped QCD, BBN causal, and JPA25 recombination seeds,
+limiting exclusions strictly to epoch/system pairs with f_{H,ord}^{max} < 1.
 
 SymPy exact algebra + 80-decimal-digit python-flint arb interval arithmetic.
 """
@@ -122,6 +124,37 @@ def compute_theorem_6() -> dict:
     cH_gauss_Lint_arb = flint.arb(2) * flint.arb(2).sqrt() / (flint.arb(3) * pi_arb)
     cH_white_gauss_arb = flint.arb(str(sp.N(cH_gn.subs(n_sym, 0), 75)))
 
+    # Cross-check Zhou, Sharma & Brandenburg (2022, arXiv:2206.07513) Eq. (31) at k=0
+    # and Eqs. (35)-(36) (note ZSB22 defines E_M = <B^2>/2, so E_M^{ours} = 2 E_M^{ZSB22}
+    # and Sp(h) = (I_H / (2 pi^2)) k^2 + O(k^4)):
+    kp_s, Ep_s, kp_val, EM_zsb, xi_zsb = sp.symbols("k' E_peak k_peak E_M xi_M", positive=True)
+    zsb_cH = {}
+    for sv, key, exp_sp_coeff, exp_cH in [
+        (sp.Rational(5, 3), "s_5_3_eq35", sp.Rational(5120, 323), sp.Rational(2560, 323) * sp.pi**2),
+        (sp.Integer(2), "s_2_eq36", sp.Rational(131072, 13125), sp.Rational(65536, 13125) * sp.pi**2),
+    ]:
+        I_pw = sp.integrate(Ep_s**2 * (kp_s / kp_val) ** 8 / kp_s**4, (kp_s, 0, kp_val)) + sp.integrate(
+            Ep_s**2 * (kp_s / kp_val) ** (-2 * sv) / kp_s**4, (kp_s, kp_val, sp.oo)
+        )
+        EM_int = sp.integrate(Ep_s * (kp_s / kp_val) ** 4, (kp_s, 0, kp_val)) + sp.integrate(
+            Ep_s * (kp_s / kp_val) ** (-sv), (kp_s, kp_val, sp.oo)
+        )
+        xi_int = sp.integrate(Ep_s * (kp_s / kp_val) ** 4 / kp_s, (kp_s, 0, kp_val)) + sp.integrate(
+            Ep_s * (kp_s / kp_val) ** (-sv) / kp_s, (kp_s, kp_val, sp.oo)
+        )
+        sp_coeff = sp.simplify(4 * I_pw)
+        Ep_expr = sp.solve(sp.Eq(EM_int, EM_zsb), Ep_s)[0]
+        kp_expr = sp.solve(sp.Eq(sp.simplify(xi_int / EM_int), xi_zsb), kp_val)[0]
+        sp_norm = sp.simplify(sp_coeff.subs(Ep_s, Ep_expr).subs(kp_val, kp_expr) / (EM_zsb**2 * xi_zsb**5))
+        assert sp.simplify(sp_norm - exp_sp_coeff) == 0
+        # Convert Sp(h)/(k^2 EM_zsb^2 xi^5) to c_H(xi_M, <B^2>) = I_H / (<B^2>^2 xi_M^5) using I_H = 2 pi^2 Sp/k^2, <B^2> = 2 EM_zsb
+        cH_zsb = sp.simplify(2 * sp.pi**2 * sp_norm / 4)
+        assert sp.simplify(cH_zsb - exp_cH) == 0
+        zsb_cH[key] = {
+            "Sp_over_k2_EM2_xi5_exact": str(sp_norm),
+            "cH_xiM_B2_exact": str(cH_zsb),
+        }
+
     # Implied Gaussian Hosking integrals for JPA25 (2503.09599) tab:brec sharp-cutoff inversion
     t1 = prove_theorem_1.compute_theorem_1()
     jpa_IH_rows = []
@@ -206,6 +239,7 @@ def compute_theorem_6() -> dict:
     M1_ew_bubble = B0_ew_eq * (rH_ew * flint.arb("0.01")).sqrt()
     M1_ew_bbn = B_bbn_02_G * rH_ew.sqrt()
     M1_qcd_eq = B0_qcd_eq * rH_qcd.sqrt()
+    M1_qcd_bbn = B_bbn_02_G * rH_qcd.sqrt()
     M1_bbn_02 = B_bbn_02_G * rH_bbn.sqrt()
     MH_bbn_02 = B_bbn_02_G * rH_bbn ** (flint.arb(5) / flint.arb(4))
 
@@ -240,6 +274,7 @@ def compute_theorem_6() -> dict:
         fH_max_ewpt_eq = (M1_ew_eq / M1_req) ** 2
         fH_max_ewpt_bubble = (M1_ew_bubble / M1_req) ** 2
         fH_max_qcd_eq = (M1_qcd_eq / M1_req) ** 2
+        fH_max_qcd_bbn = (M1_qcd_bbn / M1_req) ** 2
         fH_max_bbn_02 = (M1_bbn_02 / M1_req) ** 2
         fH_max_jpa10_hel = (M1_jpa_10 / M1_req) ** 2
         fH_max_jpa10_hosk = (MH_jpa_10 / MH_req) ** 2
@@ -259,6 +294,7 @@ def compute_theorem_6() -> dict:
             "fH_max_ewpt_eq": arb_str(fH_max_ewpt_eq, 10),
             "fH_max_ewpt_bubble_1e2": arb_str(fH_max_ewpt_bubble, 10),
             "fH_max_qcd_eq": arb_str(fH_max_qcd_eq, 10),
+            "fH_max_qcd_bbn0p2": arb_str(fH_max_qcd_bbn, 10),
             "fH_max_bbn_0p2_causal": arb_str(fH_max_bbn_02, 10),
             "fH_max_bbn_0p2_hosking_1sig": arb_str(fH_max_bbn_hosk, 10),
             "fH_max_jpa10pG_1kpc_helical": arb_str(fH_max_jpa10_hel, 10),
@@ -348,6 +384,7 @@ def compute_theorem_6() -> dict:
             "cH_gauss_batchelor_Lint_arb80": arb_str(cH_gauss_Lint_arb, 20),
             "cH_gauss_white_noise_n0_arb80": arb_str(cH_white_gauss_arb, 15),
             "ir_divergence_index": "-1/2",
+            "zsb22_2206_07513_comparison": zsb_cH,
             "jpa_2503_09599_tab_brec_hosking": jpa_IH_rows,
         },
         "lagrangian_helicity_budget": {
@@ -363,6 +400,7 @@ def compute_theorem_6() -> dict:
                 "rH0_QCD_150MeV_Mpc": arb_str(rH_qcd, 12),
                 "B0_QCD_rad_equip_uG": arb_str(B0_qcd_eq * flint.arb("1e6"), 12),
                 "M1_QCD_rad_equip_G_Mpc12": arb_str(M1_qcd_eq, 12),
+                "M1_QCD_bbn0p2_G_Mpc12": arb_str(M1_qcd_bbn, 12),
                 "rH0_BBN_1MeV_Mpc": arb_str(rH_bbn, 12),
                 "B0_BBN_dNeff_0p2_uG": arb_str(B_bbn_02_G * flint.arb("1e6"), 12),
                 "M1_BBN_dNeff_0p2_G_Mpc12": arb_str(M1_bbn_02, 12),
@@ -376,6 +414,7 @@ def compute_theorem_6() -> dict:
             "benchmarks": budget_results,
         },
         "two_stage_partially_helical_decay": {
+            "prior_work_bb24_2406_11798": "Eqs. (19)-(20) max(helical, nonhelical) law, Eqs. (21)-(23) switch-over time t_* (exponent 3/2 for Hosking ideal), Eq. (25) C_M^2 non-Gaussian/resistive factor",
             "piecewise_survival_law": "max(epsilon_H^(1/2), R_t^(-(2q-p)/(2*(p*(1+gamma)+q*(1-gamma)))))",
             "alpha_M_formula": str(a_M),
             "families": two_stage_families,

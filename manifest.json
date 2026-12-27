@@ -11,12 +11,12 @@
       "sha256": "6fe9ba4a8cb0b5d8d2d9b7d281cae68af9a284c554b422e1dfe6f9535cf82bae"
     },
     "README.md": {
-      "bytes": 6792,
-      "sha256": "07c70bbe116cd0fdf2a8b0f837680bef9b390db3d14b957a2f8f10a825e7120c"
+      "bytes": 7292,
+      "sha256": "d00fd8f2053bbf15a1862bd936bbee5039ed034b5886b896b1e6efa9e2600cd0"
     },
     "check_output.txt": {
-      "bytes": 718,
-      "sha256": "420a2af395b39903b16bd699e9ebb4e9554735a31e2eb45ba935844ff013a519"
+      "bytes": 798,
+      "sha256": "3bf5dbc00f2f337d7866a31b895631655ac48481dd240e5d962d8159bff0df86"
     },
     "data/audit_results.json": {
       "bytes": 5918,
@@ -47,24 +47,24 @@
       "sha256": "7c1299f1cf7614fe9be18f495abb36de20668975d41f51bc810f434d0376217c"
     },
     "data/theorem_6_results.json": {
-      "bytes": 8237,
-      "sha256": "3546920e792a39a6e742024d5d7f20bfe1fb43f99c06f6e539dc5135bc37d207"
+      "bytes": 9006,
+      "sha256": "f324c4fafc3e607df934188b66dd29bab95ffdc150117107c121c2787be54bb5"
     },
     "log.md": {
-      "bytes": 5299,
-      "sha256": "45797504bbd464d9f75ee7087c24a9267f883e6d7d6f9151b72fd7666c2c04a8"
+      "bytes": 6914,
+      "sha256": "54ffa8226eb6208d795c5c8e6d465028e1a6d00dfa78d014c6e2b8e47c5399be"
     },
     "proof.md": {
-      "bytes": 43814,
-      "sha256": "80ef85aea7abe89ca553ee0f02adbbbc8e74a49adf899324ccced1ec58edac8a"
+      "bytes": 48334,
+      "sha256": "9e4c782db66870deb4d87eeaa10dddf8b273209da4efb056ce88304a3d6499cd"
     },
     "scripts/audit_literature.py": {
       "bytes": 9224,
       "sha256": "536c0573b91e2bb16e5593d0b8b9aa470095b67daf2ad0a88af9abaf79fda368"
     },
     "scripts/check_all.py": {
-      "bytes": 15664,
-      "sha256": "4e38801b740d741c07924cf28ecf49d352f9ed595fb35551cd62636a8ddca3a2"
+      "bytes": 16026,
+      "sha256": "f6d506cf9908f76052606dd39e80f5d82065040c4d82ef64624cf1fc5310297e"
     },
     "scripts/prove_theorem_1.py": {
       "bytes": 11425,
@@ -87,12 +87,12 @@
       "sha256": "20fee0502b7a10c3ae7da1aec513e4f767a6a3ff37f2405e768af7fafc23c8eb"
     },
     "scripts/prove_theorem_6.py": {
-      "bytes": 22691,
-      "sha256": "e9e4e8014a6f06cf84cf0854c704f1f097e3075b7656bf862535a8b703fad584"
+      "bytes": 25212,
+      "sha256": "e3d7270f65007a525606e1271d99d6c365ea0483057e03cff9db633d150bba7a"
     },
     "trace/events.jsonl": {
-      "bytes": 5457,
-      "sha256": "255a81e62b936f4148ab508240f8dfb44d3d77f4a99a57f3ee2a61be7c95b192"
+      "bytes": 6245,
+      "sha256": "d3abf034ff78362912e20dc0ca5d5082fe2fc95cb326f73ad73ed3f7cd6632b5"
     },
     "verify.sh": {
       "bytes": 264,
